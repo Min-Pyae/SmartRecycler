@@ -7,35 +7,28 @@
 
 import SwiftUI
 
-// A ROW VIEW FOR EACH MATERIAL IN THE LIST
 struct HomeItemRow: View {
     var material: Material
-    
+
     var body: some View {
-        VStack {
-            VStack {
-                Image(material.imageName)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 100, height: 100)
-                    .clipShape(RoundedRectangle(cornerRadius: 5))
-               
-                Text(material.name)
-                    .font(.title2)
-                    .fontWeight(/*@START_MENU_TOKEN@*/.bold/*@END_MENU_TOKEN@*/)
-                    .foregroundColor(.primary)
-                    .padding(.leading, 10)
-                
-                
-            }
-            
-            Divider()
-            
+        VStack(spacing: 12) {
+            Image(material.imageName)
+                .resizable()
+                .scaledToFit()
+                .frame(height: 72)
+                .padding(.top, 8)
+
+            Text(material.name)
+                .font(.headline)
+                .foregroundStyle(.primary)
+
+            Text("Tap to learn more")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
-        .padding(.horizontal)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 16)
+        .padding(.horizontal, 8)
+        .appCard()
     }
 }
-
-//#Preview {
-//    HomeItemRow(material: Material(name: "Plastic", imageName: "Plastic", foundIn: "", tips: ""))
-//}

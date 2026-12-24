@@ -15,7 +15,11 @@ class ArticlesViewModel: ObservableObject {
     
     // FUNCTION FOR FETCHING ARTICLES
     func fetchArticles() {
-        
+        guard !Secrets.guardianAPIKey.isEmpty else {
+            print("Add guardianAPIKey to SmartRecycler/Secrets.plist")
+            return
+        }
+
         let urlString = "https://content.guardianapis.com/search?tag=environment/recycling&show-fields=thumbnail&page-size=100&api-key=\(Secrets.guardianAPIKey)"
         
         guard let url = URL(string: urlString) else { return }

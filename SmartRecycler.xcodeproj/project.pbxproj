@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		F1A1A1A22E5F0002000A1A2 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A1A1A12E5F0001000A1A1 /* Secrets.swift */; };
 		F12292E62BBB048D002E7AEB /* SmartRecyclerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12292E52BBB048D002E7AEB /* SmartRecyclerApp.swift */; };
 		F12292E82BBB048D002E7AEB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12292E72BBB048D002E7AEB /* ContentView.swift */; };
 		F12292EA2BBB048E002E7AEB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F12292E92BBB048E002E7AEB /* Assets.xcassets */; };
@@ -33,16 +32,19 @@
 		F1514D242BE0042400FF800D /* CameraViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1514D232BE0042400FF800D /* CameraViewModel.swift */; };
 		F1514D262BE005C400FF800D /* VideoPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1514D252BE005C400FF800D /* VideoPlayerView.swift */; };
 		F1514D282BE00D9400FF800D /* ScanDetailMaterialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1514D272BE00D9400FF800D /* ScanDetailMaterialView.swift */; };
+		F1SECRT022E5F000200SEC2 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = F1SECRT012E5F000100SEC1 /* Secrets.plist */; };
+		F1A1A1A22E5F0002000A1A2 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A1A1A12E5F0001000A1A1 /* Secrets.swift */; };
 		F1C52AB32BDF069100AB5D8E /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C52AB22BDF069100AB5D8E /* HomeView.swift */; };
 		F1C52AB62BDF0E6C00AB5D8E /* Material.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C52AB52BDF0E6C00AB5D8E /* Material.swift */; };
 		F1C52AB92BDF0E9D00AB5D8E /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C52AB82BDF0E9D00AB5D8E /* HomeViewModel.swift */; };
 		F1C52ABB2BDF0F5700AB5D8E /* HomeItemRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C52ABA2BDF0F5700AB5D8E /* HomeItemRow.swift */; };
 		F1C52ABD2BDF0FC400AB5D8E /* HomeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C52ABC2BDF0FC400AB5D8E /* HomeDetailView.swift */; };
+		F1DETAL022E5F000200DET2 /* MaterialDetailContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DETAL012E5F000100DET1 /* MaterialDetailContent.swift */; };
 		F1E8CBEC2BE289C70063C650 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F1E8CBEB2BE289C70063C650 /* Launch Screen.storyboard */; };
+		F1THEME022E5F000200THE2 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1THEME012E5F000100THE1 /* AppTheme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		F1A1A1A12E5F0001000A1A1 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
 		F12292E22BBB048D002E7AEB /* SmartRecycler.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartRecycler.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F12292E52BBB048D002E7AEB /* SmartRecyclerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartRecyclerApp.swift; sourceTree = "<group>"; };
 		F12292E72BBB048D002E7AEB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -69,12 +71,17 @@
 		F1514D232BE0042400FF800D /* CameraViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraViewModel.swift; sourceTree = "<group>"; };
 		F1514D252BE005C400FF800D /* VideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerView.swift; sourceTree = "<group>"; };
 		F1514D272BE00D9400FF800D /* ScanDetailMaterialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanDetailMaterialView.swift; sourceTree = "<group>"; };
+		F1SECRT012E5F000100SEC1 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
+		F1SECEX012E5F000100EXM1 /* Secrets.example.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.example.plist; sourceTree = "<group>"; };
+		F1A1A1A12E5F0001000A1A1 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
 		F1C52AB22BDF069100AB5D8E /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		F1C52AB52BDF0E6C00AB5D8E /* Material.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Material.swift; sourceTree = "<group>"; };
 		F1C52AB82BDF0E9D00AB5D8E /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		F1C52ABA2BDF0F5700AB5D8E /* HomeItemRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeItemRow.swift; sourceTree = "<group>"; };
 		F1C52ABC2BDF0FC400AB5D8E /* HomeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDetailView.swift; sourceTree = "<group>"; };
+		F1DETAL012E5F000100DET1 /* MaterialDetailContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialDetailContent.swift; sourceTree = "<group>"; };
 		F1E8CBEB2BE289C70063C650 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
+		F1THEME012E5F000100THE1 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -109,6 +116,8 @@
 			children = (
 				F12292E52BBB048D002E7AEB /* SmartRecyclerApp.swift */,
 				F1A1A1A12E5F0001000A1A1 /* Secrets.swift */,
+				F1SECRT012E5F000100SEC1 /* Secrets.plist */,
+				F1SECEX012E5F000100EXM1 /* Secrets.example.plist */,
 				F13C6FF32BBB4855001321EB /* ViewModel */,
 				F13C6FF22BBB4849001321EB /* View */,
 				F12292F32BBB04F8002E7AEB /* Model */,
@@ -229,6 +238,8 @@
 		F1514D172BDFF7B100FF800D /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				F1THEME032E5F000300THE3 /* Theme */,
+				F1SHARE032E5F000300SHAR3 /* Shared */,
 				F1514D182BDFF7BC00FF800D /* About */,
 			);
 			path = Components;
@@ -295,6 +306,22 @@
 			path = Home;
 			sourceTree = "<group>";
 		};
+		F1SHARE032E5F000300SHAR3 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				F1DETAL012E5F000100DET1 /* MaterialDetailContent.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F1THEME032E5F000300THE3 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				F1THEME012E5F000100THE1 /* AppTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -325,7 +352,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1520;
-				LastUpgradeCheck = 1520;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					F12292E12BBB048C002E7AEB = {
 						CreatedOnToolsVersion = 15.2;
@@ -360,6 +387,7 @@
 				F1E8CBEC2BE289C70063C650 /* Launch Screen.storyboard in Resources */,
 				F12292ED2BBB048E002E7AEB /* Preview Assets.xcassets in Resources */,
 				F12292EA2BBB048E002E7AEB /* Assets.xcassets in Resources */,
+				F1SECRT022E5F000200SEC2 /* Secrets.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -387,6 +415,8 @@
 				F1514D0A2BDFB70600FF800D /* HelpSheetView.swift in Sources */,
 				F1514D1A2BDFF7CE00FF800D /* FeatureText.swift in Sources */,
 				F12292E82BBB048D002E7AEB /* ContentView.swift in Sources */,
+				F1THEME022E5F000200THE2 /* AppTheme.swift in Sources */,
+				F1DETAL022E5F000200DET2 /* MaterialDetailContent.swift in Sources */,
 				F1A1A1A22E5F0002000A1A2 /* Secrets.swift in Sources */,
 				F12292E62BBB048D002E7AEB /* SmartRecyclerApp.swift in Sources */,
 				F13C6FFF2BBB49AC001321EB /* RecycledObjects.mlmodel in Sources */,
@@ -440,6 +470,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = CARBM63FQD;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -463,6 +494,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -503,6 +535,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = CARBM63FQD;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -519,6 +552,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -532,7 +566,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"SmartRecycler/Preview Content\"";
-				DEVELOPMENT_TEAM = CARBM63FQD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Smart Recycler";
@@ -544,7 +577,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen.storyboard";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -566,7 +599,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"SmartRecycler/Preview Content\"";
-				DEVELOPMENT_TEAM = CARBM63FQD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Smart Recycler";
@@ -578,7 +610,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen.storyboard";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

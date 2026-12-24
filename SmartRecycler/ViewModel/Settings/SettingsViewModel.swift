@@ -7,28 +7,22 @@
 
 import SwiftUI
 
-
 class SettingsViewModel: ObservableObject {
-    
+
     @Published var isNotificationsEnabled: Bool = false
     @Published var isLocationTrackingEnabled: Bool = false
     @Published var isDarkMode: Bool = UserDefaults.standard.bool(forKey: "isDarkMode") {
         didSet {
             UserDefaults.standard.set(isDarkMode, forKey: "isDarkMode")
-            updateAppearance()
+            applySavedAppearance()
         }
     }
-    
-    
-    // FUNCTION FOR UPDATING LIGHT AND DARK MODE APPEARANCE
-    func updateAppearance() {
-        
+
+    func applySavedAppearance() {
         guard let windowScene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else { return }
-        
+
         windowScene.windows.forEach { window in
             window.overrideUserInterfaceStyle = isDarkMode ? .dark : .light
         }
-        
     }
-    
 }

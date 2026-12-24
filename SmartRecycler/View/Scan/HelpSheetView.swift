@@ -7,43 +7,39 @@
 
 import SwiftUI
 
-
 struct HelpSheetView: View {
     @Binding var show: Bool
-    
+
     var body: some View {
-        NavigationView {
-            VStack(alignment: .leading, spacing: 40) {
-                
-                Text("This scanner uses image classification technology to provide information and videos for recycling and disposal of scanned item.")
-                    .font(.headline)
-                
-                VStack(alignment: .leading, spacing: 15) {
-                    Text("Tip")
-                        .font(.title2)
-                        .fontWeight(.bold)
-                    
-                    Text("Try to keep only one object of the image and make it clear for the best result.")
-                        .font(.headline)
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    Label(
+                        "The scanner uses on-device image classification to suggest a material type and show recycling tutorials.",
+                        systemImage: "cpu"
+                    )
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+
+                    VStack(alignment: .leading, spacing: 12) {
+                        SectionHeader("Tips", systemImage: "lightbulb.fill")
+                        ChecklistRow(text: "Use one object per photo and center it in the frame.")
+                        ChecklistRow(text: "Good lighting and a plain background improve accuracy.")
+                        ChecklistRow(text: "Tap the result label to open disposal tips and DIY videos.")
+                    }
+                    .padding()
+                    .appCard()
+
+                    Button("Got it") {
+                        show = false
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
                 }
-                
-                // FOLLOW BUTTON
-                Button {
-                    show = false
-                } label: {
-                    Text("Got it!")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 40)
-                        .foregroundStyle(.white)
-                        .background(.green)
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
-                    
-                }
-                
+                .padding()
             }
-            .padding(.horizontal)
-            .navigationTitle("How does it work?")
+            .background(AppTheme.screenBackground)
+            .navigationTitle("How it works")
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
 }

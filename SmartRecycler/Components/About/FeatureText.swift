@@ -8,23 +8,18 @@
 import SwiftUI
 
 struct FeatureText: View {
-    
+
     let text: String
-    
+
     var body: some View {
-        HStack(alignment: .top) {
-            Image(systemName: "checkmark.circle.fill")
-                .foregroundColor(.green)
-            Text(text)
-                .font(.callout)
-                .multilineTextAlignment(.leading)
-                
-        }
-        .padding(.leading)
-        
+        Label(text, systemImage: "checkmark.circle.fill")
+            .font(.subheadline)
+            .tint(AppTheme.primary)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
 #Preview {
-    FeatureText(text: "")
+    FeatureText(text: "Example feature with enough text to wrap onto a second line.")
+        .padding()
 }

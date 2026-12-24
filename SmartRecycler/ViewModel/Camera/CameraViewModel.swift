@@ -14,6 +14,11 @@ class CameraViewModel: ObservableObject {
     @Published var showDetailSheet = false
     
     func fetchVideos(searchQuery: String) {
+        guard !Secrets.youtubeAPIKey.isEmpty else {
+            print("Add youtubeAPIKey to SmartRecycler/Secrets.plist")
+            return
+        }
+
         let baseUrl = "https://www.googleapis.com/youtube/v3/search"
         let queryItems = [
             URLQueryItem(name: "part", value: "snippet"),

@@ -7,35 +7,54 @@
 
 import SwiftUI
 
-
 struct HomeView: View {
-    
+
     @ObservedObject var viewModel = HomeViewModel()
-    
+
+    private let columns = [
+        GridItem(.flexible(), spacing: 16),
+        GridItem(.flexible(), spacing: 16),
+    ]
+
     var body: some View {
-        
         NavigationStack {
-            
             ScrollView {
-                VStack(alignment: .leading) {
-                    ForEach(viewModel.materials) { material in
-                        NavigationLink(value: material) {
-                            HomeItemRow(material: material)
+                VStack(alignment: .leading, spacing: 24) {
+                    homeHeader
+
+                    LazyVGrid(columns: columns, spacing: 16) {
+                        ForEach(viewModel.materials) { material in
+                            NavigationLink(value: material) {
+                                HomeItemRow(material: material)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
-                .padding(.vertical)
-                
+                .padding()
             }
+            .background(AppTheme.screenBackground)
             .navigationTitle("Materials")
             .navigationDestination(for: Material.self) { material in
                 HomeDetailView(material: material)
             }
-            
         }
     }
-}
 
+    private var homeHeader: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Recycle smarter")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+            Text("Explore common materials and learn how to dispose of them responsibly.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .appCard()
+    }
+}
 
 #Preview {
     HomeView()

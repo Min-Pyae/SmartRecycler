@@ -1,0 +1,90 @@
+//
+//  MaterialDetailContent.swift
+//  SmartRecycler
+//
+
+import SwiftUI
+
+struct MaterialHeroView: View {
+    let material: Material
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(material.imageName)
+                .resizable()
+                .scaledToFit()
+                .frame(maxHeight: 200)
+                .padding(20)
+                .frame(maxWidth: .infinity)
+                .background(
+                    LinearGradient(
+                        colors: [AppTheme.accent, AppTheme.cardBackground],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .clipShape(RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous))
+
+            Text(material.name)
+                .font(.title)
+                .fontWeight(.bold)
+        }
+    }
+}
+
+struct MaterialDetailSections: View {
+    let material: Material
+    var showFoundIn: Bool = true
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            if showFoundIn {
+                detailCard(title: "Common sources", icon: "house.fill") {
+                    ForEach(material.foundIn, id: \.self) { item in
+                        ChecklistRow(text: item)
+                    }
+                }
+            }
+
+            detailCard(title: "Disposal", icon: "trash.fill") {
+                ForEach(material.disposal, id: \.self) { item in
+                    Text(item)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+
+            detailCard(title: "Recycling tips", icon: "leaf.fill") {
+                ForEach(material.tips, id: \.self) { item in
+                    Text(item)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func detailCard(title: String, icon: String, @ViewBuilder content: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(title, systemImage: icon)
+            content()
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .appCard()
+    }
+}
+
+struct ChecklistRow: View {
+    let text: String
+
+    var body: some View {
+        Label(text, systemImage: "checkmark.circle.fill")
+            .font(.subheadline)
+            .tint(AppTheme.primary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}

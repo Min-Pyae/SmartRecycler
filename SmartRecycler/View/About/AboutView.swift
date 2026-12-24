@@ -7,61 +7,102 @@
 
 import SwiftUI
 
-
 struct AboutView: View {
-    
+
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
-        
         NavigationStack {
-            ScrollView() {
-                VStack(alignment: .leading, spacing: 40) {
-                    
-                    VStack(alignment: .leading, spacing: 15) {
-                        
-                        Text("'Recycle Smart Guide' is a revolutionary application that aims to enhance recycling efforts and waste management through technology.")
-                            .font(.callout)
-                        
-                    }
-                    
-                    
-                    VStack(alignment: .leading, spacing: 15) {
-                        Text("Features:")
-                            .font(.title2)
-                            .fontWeight(.bold)
-                        
+            ScrollView {
+                VStack(spacing: 24) {
+                    aboutHeader
+
+                    VStack(alignment: .leading, spacing: 16) {
+                        SectionHeader("Features", systemImage: "star.fill")
                         FeatureText(text: "Scan household items to learn about recyclable materials and disposal methods")
                         FeatureText(text: "Watch DIY tutorials on recycling those scanned materials")
-                        FeatureText(text: "Read the latest news articles related to environment, recycling and eco-friendly practices")
+                        FeatureText(text: "Read the latest news on the environment, recycling, and eco-friendly habits")
                     }
-                    
-                    
-                    VStack(alignment: .leading, spacing: 15) {
-                        Text("Our Mission")
-                            .font(.title2)
-                            .fontWeight(.bold)
-                        
-                        Text("Our mission is to empower individuals ducates users about recycling practices, helping to reduce overall waste and improve sustainability.")
-                            .font(.callout)
-                        
-                        Text("With this application, users can quickly scan any household waste item to recycle or dispose of it in the most environmentally friendly way.")
-                            .font(.callout)
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .appCard()
+
+                    VStack(alignment: .leading, spacing: 12) {
+                        SectionHeader("Our mission", systemImage: "globe.americas.fill")
+                        Text("Smart Recycler helps you dispose of everyday items in a more sustainable way—with quick scans, clear guidance, and trusted resources.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
-                    
-                    Spacer()
-                    
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .appCard()
                 }
                 .padding()
-                
             }
-            .navigationTitle("About Us")
-            .scrollIndicators(ScrollIndicatorVisibility.hidden)
-            
+            .background(AppTheme.screenBackground)
+            .navigationTitle("About")
         }
-        
     }
-    
-}
 
+    private var aboutHeader: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Smart Recycler")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+                .foregroundStyle(.primary)
+
+            Text("Scan · Learn · Recycle")
+                .font(.headline)
+                .foregroundStyle(taglineColor)
+
+            Text("Your pocket guide to sorting household waste and making greener choices every day.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(20)
+        .background {
+            RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous)
+                .fill(headerBackground)
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous)
+                .strokeBorder(AppTheme.primary.opacity(colorScheme == .dark ? 0.35 : 0.15), lineWidth: 1)
+        }
+    }
+
+    private var taglineColor: Color {
+        colorScheme == .dark
+            ? Color(red: 0.52, green: 0.88, blue: 0.68)
+            : AppTheme.primary
+    }
+
+    private var headerBackground: some ShapeStyle {
+        if colorScheme == .dark {
+            return AnyShapeStyle(
+                LinearGradient(
+                    colors: [
+                        AppTheme.primary.opacity(0.22),
+                        AppTheme.cardBackground,
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+        }
+        return AnyShapeStyle(
+            LinearGradient(
+                colors: [
+                    AppTheme.accent.opacity(0.9),
+                    AppTheme.cardBackground,
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        )
+    }
+}
 
 #Preview {
     AboutView()

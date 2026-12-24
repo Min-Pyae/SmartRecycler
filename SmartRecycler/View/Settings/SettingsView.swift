@@ -7,60 +7,60 @@
 
 import SwiftUI
 
-
 struct SettingsView: View {
-    
-    @Environment(\.colorScheme) var colorScheme
-    
-    @ObservedObject var viewModel = SettingsViewModel()
-    
-    
+
+    @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var viewModel: SettingsViewModel
+
     var body: some View {
-        
         NavigationStack {
-            
             Form {
-                
-                // APPEARANCE SECTION
-                Section(header: Text("Appearance")) {
+                Section {
                     Toggle(isOn: $viewModel.isDarkMode) {
-                        Text("Dark Mode")
+                        Label("Dark mode", systemImage: "moon.fill")
                     }
+                } header: {
+                    Text("Appearance")
                 }
-                
-                // GENERAL SECTION
-                Section(header: Text("General")) {
-                    Toggle("Enable Notifications", isOn: $viewModel.isNotificationsEnabled)
+
+                Section {
+                    Toggle(isOn: $viewModel.isNotificationsEnabled) {
+                        Label("Notifications", systemImage: "bell.fill")
+                    }
+                } header: {
+                    Text("General")
                 }
-                
-                // PRIVACY SECTION
-                Section(header: Text("Privacy")) {
-                    Toggle("Location Tracking", isOn: $viewModel.isLocationTrackingEnabled)
+
+                Section {
+                    Toggle(isOn: $viewModel.isLocationTrackingEnabled) {
+                        Label("Location", systemImage: "location.fill")
+                    }
+                } header: {
+                    Text("Privacy")
                 }
-                
-                // ABOUT SECTION
-                Section(header: Text("About")) {
-                    HStack {
-                        Text("Version")
-                        Spacer()
+
+                Section {
+                    LabeledContent {
                         Text("1.0.0")
+                            .foregroundStyle(.secondary)
+                    } label: {
+                        Label("Version", systemImage: "info.circle")
                     }
+                } header: {
+                    Text("About")
                 }
-                
             }
             .navigationTitle("Settings")
-            
         }
         .onAppear {
-            viewModel.isDarkMode = (colorScheme == .dark)
+            if UserDefaults.standard.object(forKey: "isDarkMode") == nil {
+                viewModel.isDarkMode = (colorScheme == .dark)
+            }
         }
-        
     }
-    
 }
-
 
 #Preview {
     SettingsView()
+        .environmentObject(SettingsViewModel())
 }
-

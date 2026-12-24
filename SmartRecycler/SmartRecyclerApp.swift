@@ -9,9 +9,16 @@ import SwiftUI
 
 @main
 struct SmartRecyclerApp: App {
+    @StateObject private var settingsViewModel = SettingsViewModel()
+
     var body: some Scene {
         WindowGroup {
-           ContentView()
+            ContentView()
+                .environmentObject(settingsViewModel)
+                .tint(AppTheme.primary)
+                .onAppear {
+                    settingsViewModel.applySavedAppearance()
+                }
         }
     }
 }

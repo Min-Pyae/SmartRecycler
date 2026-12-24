@@ -10,45 +10,36 @@ import SwiftUI
 struct ContentView: View {
 
     var body: some View {
-        
         TabView {
-            
-            // HOME
             HomeView()
                 .tabItem {
-                    Label("Home", systemImage: "house.fill")
+                    Label("Home", systemImage: "leaf.fill")
                 }
-            
-            // ARTICLES
+
             ArticlesView()
                 .tabItem {
                     Label("Articles", systemImage: "newspaper.fill")
                 }
-            
-            // CAMERA
+
             CameraView(classifier: ImageClassifier())
                 .tabItem {
-                    Label("", systemImage: "camera.fill")
+                    Label("Scan", systemImage: "viewfinder")
                 }
-            
-            // ABOUT
+
             AboutView()
                 .tabItem {
-                    Label("About", systemImage: "info.circle")
+                    Label("About", systemImage: "info.circle.fill")
                 }
-            
-            // SETTINGS
+
             SettingsView()
                 .tabItem {
-                    Label("Settings", systemImage: "gear")
+                    Label("Settings", systemImage: "gearshape.fill")
                 }
-            
         }
-        .accentColor(.green)
-        
     }
 }
 
 #Preview {
     ContentView()
+        .environmentObject(SettingsViewModel())
 }

@@ -7,144 +7,46 @@
 
 import SwiftUI
 
-
 struct CameraView: View {
-    
+
     @State var showImagePicker = false
     @State var uiImage: UIImage?
     @State var sourceType: UIImagePickerController.SourceType = .photoLibrary
     @ObservedObject var classifier: ImageClassifier
-    
+
     @ObservedObject var viewModel = CameraViewModel()
     @ObservedObject var homeViewModel = HomeViewModel()
-    
+
     @State private var showHelpSheet = false
-    
-    @State private var videos = [Video]()
-    
-    
+
     var body: some View {
-        
         NavigationStack {
-            
-            VStack {
-                
-                ZStack {
-                    
-                    Rectangle()
-                        .strokeBorder()
-                        .foregroundColor(.green)
-                        .overlay(
-                            Group {
-                                if let uiImage = uiImage {
-                                    Image(uiImage: uiImage)
-                                        .resizable()
-                                        .scaledToFit()
-                                        .padding()
-                                } else {
-                                    Text("Try Keeping One Item Clearly")
-                                        .font(.headline)
-                                        .foregroundStyle(.primary)
-                                }
-                            }
-                        )
-                    
-                    
-                    if let identifiedObject = classifier.object {
-                        
-                        VStack {
-                            
-                            HStack {
-                                
-                                if let category = classifier.category {
-                                    
-                                    Text("\(identifiedObject) (\(category))")
-                                        .font(.headline)
-                                        .foregroundStyle(.white)
-                                        .onTapGesture {
-                                            onTapLabel(object: identifiedObject)
-                                        }
-                                } else {
-                                    Text("\(identifiedObject)")
-                                        .font(.headline)
-                                        .foregroundStyle(.white)
-                                        .onTapGesture {
-                                            onTapLabel(object: identifiedObject)
-                                        }
-                                }
-                                
-                                Image(systemName: "info.circle")
-                                    .foregroundStyle(.white)
-                                
-                            }
-                            .sheet(isPresented: $viewModel.showDetailSheet) {
-                                ScanDetailSheetView(videos: $viewModel.videos, category: homeViewModel.filteredMaterial)
-                            }
-                            .font(.subheadline)
-                            .padding()
-                            .background(Color.green.opacity(0.8))
-                            .clipShape(RoundedRectangle(cornerRadius: 10))
-                            .padding()
-                            
-                        }
-                        
-                    }
-                    
+            VStack(spacing: 24) {
+                scanPreview
+
+                if let identifiedObject = classifier.object {
+                    resultChip(identifiedObject: identifiedObject)
                 }
-                
-                
-                VStack {
-                    
-                    HStack(spacing: 50) {
-                        
-                        // GALLERY ACCESS
-                        Circle()
-                            .frame(width: 50, height: 50)
-                            .overlay {
-                                Image(systemName: "photo")
-                                    .onTapGesture {
-                                        showImagePicker = true
-                                        sourceType = .photoLibrary
-                                    }
-                                    .foregroundStyle(.white)
-                            }
-                        
-                        
-                        // CAMERA ACCESS
-                        Circle()
-                            .frame(width: 50, height: 50)
-                            .overlay {
-                                Image(systemName: "camera")
-                                    .onTapGesture {
-                                        showImagePicker = true
-                                        sourceType = .camera
-                                    }
-                                    .foregroundStyle(.white)
-                            }
-                        
-                    }
-                    .font(.title)
-                    .foregroundColor(.green)
-                    
-                }
-                .padding()
-                
+
+                captureControls
             }
-            .navigationTitle("Scan Item")
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationBarItems(
-                trailing:
-                    Button(action: {
+            .padding()
+            .background(AppTheme.screenBackground)
+            .navigationTitle("Scan")
+            .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
                         showHelpSheet = true
-                    }) {
-                        Image(systemName: "questionmark.circle.fill")
-                            .font(.title2)
-                            .foregroundStyle(.green)
+                    } label: {
+                        Image(systemName: "questionmark.circle")
                     }
-            )
+                }
+            }
             .sheet(isPresented: $showHelpSheet) {
                 HelpSheetView(show: $showHelpSheet)
-                    .presentationDetents([.height(450)])
+                    .presentationDetents([.medium])
+                    .presentationDragIndicator(.visible)
             }
             .sheet(isPresented: $showImagePicker) {
                 ImagePicker(uiImage: $uiImage, isPresenting: $showImagePicker, sourceType: $sourceType)
@@ -154,27 +56,119 @@ struct CameraView: View {
                         }
                     }
             }
-            .padding()
-            
+            .sheet(isPresented: $viewModel.showDetailSheet) {
+                ScanDetailSheetView(videos: $viewModel.videos, category: homeViewModel.filteredMaterial)
+                    .presentationDragIndicator(.visible)
+            }
         }
-        
     }
-    
-    
-    // FUNCTION FOR TAPPING LABEL
+
+    private var scanPreview: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous)
+                .fill(AppTheme.cardBackground)
+                .overlay {
+                    RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous)
+                        .strokeBorder(style: StrokeStyle(lineWidth: 2, dash: [8, 6]))
+                        .foregroundStyle(AppTheme.primary.opacity(0.6))
+                }
+
+            Group {
+                if let uiImage = uiImage {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .scaledToFit()
+                        .padding(16)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                } else {
+                    VStack(spacing: 12) {
+                        Image(systemName: "viewfinder")
+                            .font(.system(size: 44))
+                            .foregroundStyle(AppTheme.primary)
+                        Text("Add a photo of one item")
+                            .font(.headline)
+                        Text("A clear, single object works best for classification.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
+                    }
+                    .padding()
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .frame(minHeight: 320)
+        .appCard()
+    }
+
+    private func resultChip(identifiedObject: String) -> some View {
+        Button {
+            onTapLabel(object: identifiedObject)
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "sparkle.magnifyingglass")
+                if let category = classifier.category {
+                    Text("\(identifiedObject) · \(category.capitalized)")
+                        .fontWeight(.semibold)
+                } else {
+                    Text(identifiedObject)
+                        .fontWeight(.semibold)
+                }
+                Image(systemName: "chevron.right.circle.fill")
+            }
+            .font(.subheadline)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity)
+            .background(AppTheme.primary.gradient)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var captureControls: some View {
+        HStack(spacing: 32) {
+            captureButton(title: "Library", icon: "photo.on.rectangle.angled") {
+                showImagePicker = true
+                sourceType = .photoLibrary
+            }
+
+            captureButton(title: "Camera", icon: "camera.fill", prominent: true) {
+                showImagePicker = true
+                sourceType = .camera
+            }
+        }
+    }
+
+    private func captureButton(title: String, icon: String, prominent: Bool = false, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 8) {
+                Image(systemName: icon)
+                    .font(.title2)
+                    .frame(width: prominent ? 64 : 52, height: prominent ? 64 : 52)
+                    .background(prominent ? AppTheme.primary : AppTheme.accent)
+                    .foregroundStyle(prominent ? Color.white : AppTheme.primaryDark)
+                    .clipShape(Circle())
+                Text(title)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
     private func onTapLabel(object: String) {
         viewModel.fetchVideos(searchQuery: object)
-        
+
         if classifier.category == "cardboard" {
             homeViewModel.filterMaterials(category: "paper")
         } else {
             homeViewModel.filterMaterials(category: classifier.category ?? "")
         }
-        
     }
-    
 }
-
 
 #Preview {
     CameraView(classifier: ImageClassifier())
