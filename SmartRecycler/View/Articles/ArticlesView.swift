@@ -1,12 +1,11 @@
 //
-//  NewsView.swift
-//  RecycleSmartGuide
+//  ArticlesView.swift
+//  SmartRecycler
 //
 //  Created by Chris Min on 01/04/2024.
 //
 
 import SwiftUI
-
 
 struct ArticlesView: View {
     
@@ -17,45 +16,72 @@ struct ArticlesView: View {
         NavigationStack {
             
             List(viewModel.articles) { article in
-                
-                NavigationLink(value: article) {
-                    
-                    HStack {
+                VStack(alignment: .leading) {
+                    NavigationLink(value: article) {
                         
-                        // ARTICLE IMAGE
-                        if let imageUrl = article.imageUrl,
-                            let url = URL(string: imageUrl) {
+                        HStack(alignment: .top) {
                             
-                            AsyncImage(url: url) { image in
-                                image.resizable()
-                            } placeholder: {
-                                ProgressView()
-                            }
-                            .frame(width: 100, height: 60)
-                            .cornerRadius(8)
-                            
-                        }
-                        
-                        // ARTICLE TEXT
-                        VStack(alignment: .leading, spacing: 5) {
+                            // ARTICLE TEXT
                             Text(article.webTitle)
-                                .font(.subheadline)
                                 .fontWeight(.semibold)
-                            HStack {
-                                Text("\(article.formattedDate)")
+                                .multilineTextAlignment(.leading)
+                            
+                            // ARTICLE IMAGE
+                            if let imageUrl = article.imageUrl,
+                               let url = URL(string: imageUrl) {
                                 
-                                Text("\(article.formattedTime)")
+                                AsyncImage(url: url) { image in
+                                    image.resizable()
+                                } placeholder: {
+                                    ProgressView()
+                                }
+                                .scaledToFill()
+                                .frame(width: 100, height: 100)
+                                .clipShape(
+                                    RoundedRectangle(cornerRadius: 8)
+                                )
+                                
                             }
-                            .font(.footnote)
+                            
                         }
-                        
                         
                     }
-                    .padding(.vertical, 8)
                     
+                    HStack {
+                        HStack {
+                            Text("\(article.formattedDate)")
+                            
+                            Text("\(article.formattedTime)")
+                        }
+                        .font(.footnote)
+                        .foregroundStyle(.gray)
+                        
+                        Spacer()
+                        
+                        Menu {
+                            // Share Article Button
+                            Button {
+                                
+                            } label: {
+                                Label("Share Article", systemImage: "square.and.arrow.up")
+                            }
+                            
+                            // Copy Link Button
+                            Button {
+                                
+                            } label: {
+                                Label("Copy Link", systemImage: "link")
+                            }
+                        } label: {
+                            Image(systemName: "ellipsis")
+                                .frame(width: 30, height: 30)
+                                .foregroundStyle(.gray)
+                        }
+                    }
                 }
                 
             }
+            .listStyle(PlainListStyle())
             .navigationTitle("Articles")
             .navigationDestination(for: Article.self) { article in
                 ArticlesDetailView(article: article)

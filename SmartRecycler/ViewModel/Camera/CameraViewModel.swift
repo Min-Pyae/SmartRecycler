@@ -14,13 +14,12 @@ class CameraViewModel: ObservableObject {
     @Published var showDetailSheet = false
     
     func fetchVideos(searchQuery: String) {
-        let apiKey = "AIzaSyA9DGU3YW1PLF2u-2_cIoaZ4zfI15fridc"
         let baseUrl = "https://www.googleapis.com/youtube/v3/search"
         let queryItems = [
             URLQueryItem(name: "part", value: "snippet"),
             URLQueryItem(name: "type", value: "video"),
             URLQueryItem(name: "q", value: "5 minute crafts DIY recycling \(searchQuery)"),
-            URLQueryItem(name: "key", value: apiKey),
+            URLQueryItem(name: "key", value: Secrets.youtubeAPIKey),
             URLQueryItem(name: "maxResults", value: "5")
         ]
         var urlComps = URLComponents(string: baseUrl)!

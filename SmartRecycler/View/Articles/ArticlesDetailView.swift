@@ -1,6 +1,6 @@
 //
-//  DetailScreen.swift
-//  RecycleSmartGuide
+//  ArticlesDetailView.swift
+//  SmartRecycler
 //
 //  Created by Chris Min on 01/04/2024.
 //

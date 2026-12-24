@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F1A1A1A22E5F0002000A1A2 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A1A1A12E5F0001000A1A1 /* Secrets.swift */; };
 		F12292E62BBB048D002E7AEB /* SmartRecyclerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12292E52BBB048D002E7AEB /* SmartRecyclerApp.swift */; };
 		F12292E82BBB048D002E7AEB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12292E72BBB048D002E7AEB /* ContentView.swift */; };
 		F12292EA2BBB048E002E7AEB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F12292E92BBB048E002E7AEB /* Assets.xcassets */; };
@@ -41,6 +42,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		F1A1A1A12E5F0001000A1A1 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
 		F12292E22BBB048D002E7AEB /* SmartRecycler.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartRecycler.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F12292E52BBB048D002E7AEB /* SmartRecyclerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartRecyclerApp.swift; sourceTree = "<group>"; };
 		F12292E72BBB048D002E7AEB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -106,6 +108,7 @@
 			isa = PBXGroup;
 			children = (
 				F12292E52BBB048D002E7AEB /* SmartRecyclerApp.swift */,
+				F1A1A1A12E5F0001000A1A1 /* Secrets.swift */,
 				F13C6FF32BBB4855001321EB /* ViewModel */,
 				F13C6FF22BBB4849001321EB /* View */,
 				F12292F32BBB04F8002E7AEB /* Model */,
@@ -384,6 +387,7 @@
 				F1514D0A2BDFB70600FF800D /* HelpSheetView.swift in Sources */,
 				F1514D1A2BDFF7CE00FF800D /* FeatureText.swift in Sources */,
 				F12292E82BBB048D002E7AEB /* ContentView.swift in Sources */,
+				F1A1A1A22E5F0002000A1A2 /* Secrets.swift in Sources */,
 				F12292E62BBB048D002E7AEB /* SmartRecyclerApp.swift in Sources */,
 				F13C6FFF2BBB49AC001321EB /* RecycledObjects.mlmodel in Sources */,
 				F13C70002BBB49AC001321EB /* MobileNetV2.mlmodel in Sources */,
@@ -532,6 +536,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Smart Recycler";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Using Camera to Scan a Object";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -539,6 +544,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen.storyboard";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -564,6 +570,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Smart Recycler";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Using Camera to Scan a Object";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -571,6 +578,7 @@
 				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen.storyboard";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

@@ -16,7 +16,7 @@ class ArticlesViewModel: ObservableObject {
     // FUNCTION FOR FETCHING ARTICLES
     func fetchArticles() {
         
-        let urlString = "https://content.guardianapis.com/search?tag=environment/recycling&show-fields=thumbnail&page-size=100&api-key=23ab1f61-1fe0-43c6-a0e3-53d1b8a87bc0"
+        let urlString = "https://content.guardianapis.com/search?tag=environment/recycling&show-fields=thumbnail&page-size=100&api-key=\(Secrets.guardianAPIKey)"
         
         guard let url = URL(string: urlString) else { return }
 
