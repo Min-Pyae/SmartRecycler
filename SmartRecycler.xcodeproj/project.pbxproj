@@ -72,7 +72,6 @@
 		F1514D252BE005C400FF800D /* VideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerView.swift; sourceTree = "<group>"; };
 		F1514D272BE00D9400FF800D /* ScanDetailMaterialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanDetailMaterialView.swift; sourceTree = "<group>"; };
 		F1SECRT012E5F000100SEC1 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
-		F1SECEX012E5F000100EXM1 /* Secrets.example.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.example.plist; sourceTree = "<group>"; };
 		F1A1A1A12E5F0001000A1A1 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
 		F1C52AB22BDF069100AB5D8E /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		F1C52AB52BDF0E6C00AB5D8E /* Material.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Material.swift; sourceTree = "<group>"; };
@@ -117,7 +116,6 @@
 				F12292E52BBB048D002E7AEB /* SmartRecyclerApp.swift */,
 				F1A1A1A12E5F0001000A1A1 /* Secrets.swift */,
 				F1SECRT012E5F000100SEC1 /* Secrets.plist */,
-				F1SECEX012E5F000100EXM1 /* Secrets.example.plist */,
 				F13C6FF32BBB4855001321EB /* ViewModel */,
 				F13C6FF22BBB4849001321EB /* View */,
 				F12292F32BBB04F8002E7AEB /* Model */,

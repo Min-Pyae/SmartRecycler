@@ -26,6 +26,7 @@ struct CameraView: View {
 
                 if let identifiedObject = classifier.object {
                     resultChip(identifiedObject: identifiedObject)
+                        .frame(maxWidth: .infinity, alignment: .center)
                 }
 
                 captureControls
@@ -57,8 +58,12 @@ struct CameraView: View {
                     }
             }
             .sheet(isPresented: $viewModel.showDetailSheet) {
-                ScanDetailSheetView(videos: $viewModel.videos, category: homeViewModel.filteredMaterial)
-                    .presentationDragIndicator(.visible)
+                ScanDetailSheetView(
+                    videos: $viewModel.videos,
+                    category: homeViewModel.filteredMaterial,
+                    cameraViewModel: viewModel
+                )
+                .presentationDragIndicator(.visible)
             }
         }
     }
@@ -103,17 +108,22 @@ struct CameraView: View {
     }
 
     private func resultChip(identifiedObject: String) -> some View {
-        Button {
+        let displayName = identifiedObject.scanDisplayName
+        let categoryName = classifier.category?.scanDisplayName
+
+        return Button {
             onTapLabel(object: identifiedObject)
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: "sparkle.magnifyingglass")
-                if let category = classifier.category {
-                    Text("\(identifiedObject) · \(category.capitalized)")
+                if let categoryName, !categoryName.isEmpty {
+                    Text("\(displayName) · \(categoryName)")
                         .fontWeight(.semibold)
+                        .multilineTextAlignment(.center)
                 } else {
-                    Text(identifiedObject)
+                    Text(displayName)
                         .fontWeight(.semibold)
+                        .multilineTextAlignment(.center)
                 }
                 Image(systemName: "chevron.right.circle.fill")
             }
@@ -121,7 +131,7 @@ struct CameraView: View {
             .foregroundStyle(.white)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, alignment: .center)
             .background(AppTheme.primary.gradient)
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
@@ -140,6 +150,7 @@ struct CameraView: View {
                 sourceType = .camera
             }
         }
+        .frame(maxWidth: .infinity, alignment: .center)
     }
 
     private func captureButton(title: String, icon: String, prominent: Bool = false, action: @escaping () -> Void) -> some View {

@@ -44,7 +44,7 @@ This repository contains a native iOS application built with Swift, SwiftUI, Web
 ## Getting Started
 
 1. Clone the repository: `https://github.com/Min-Pyae/SmartRecycler.git`
-2. Copy `SmartRecycler/Secrets.example.plist` to `SmartRecycler/Secrets.plist` and add your API keys (this file is gitignored).
+2. Add `SmartRecycler/Secrets.plist` (gitignored) with keys `guardianAPIKey` and `youtubeAPIKey`, and ensure it is included in the app target.
 3. Open the project in Xcode.
 4. Build and run the app on your iOS simulator or physical device (recommended for better result).
 

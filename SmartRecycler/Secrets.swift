@@ -2,7 +2,7 @@
 //  Secrets.swift
 //  SmartRecycler
 //
-//  Loads API keys from Secrets.plist
+//  Loads API keys from Secrets.plist (gitignored; not committed).
 //
 
 import Foundation

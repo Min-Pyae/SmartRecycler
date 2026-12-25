@@ -11,6 +11,8 @@ struct ScanDetailSheetView: View {
     @Binding var videos: [Video]
     var category: Material?
 
+    @ObservedObject var cameraViewModel: CameraViewModel
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -21,7 +23,14 @@ struct ScanDetailSheetView: View {
 
                     SectionHeader("Recycling tutorials", systemImage: "play.rectangle.fill")
 
-                    if videos.isEmpty {
+                    if let lastFetchError = cameraViewModel.lastFetchError, videos.isEmpty {
+                        Text(lastFetchError)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .padding()
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .appCard()
+                    } else if videos.isEmpty {
                         Text("No videos found. Try scanning again with a clearer photo.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
@@ -30,7 +39,9 @@ struct ScanDetailSheetView: View {
                             .appCard()
                     } else {
                         ForEach(videos) { video in
-                            NavigationLink(value: video.id) {
+                            NavigationLink {
+                                VideoPlayerView(videoID: video.id)
+                            } label: {
                                 videoRow(video)
                             }
                             .buttonStyle(.plain)
@@ -42,9 +53,6 @@ struct ScanDetailSheetView: View {
             .background(AppTheme.screenBackground)
             .navigationTitle(category?.name ?? "Results")
             .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: String.self) { videoID in
-                VideoPlayerView(videoID: videoID)
-            }
         }
     }
 
