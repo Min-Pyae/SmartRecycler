@@ -1,9 +1,7 @@
 # Smart Recycler
 
 A native iOS application that users can scan any household waste item to recycle or dispose of it in the most environmentally friendly way.
-
-## Demo
-https://github.com/Min-Pyae/SmartRecycler/assets/86566662/b8061edf-2bc6-4470-91ee-0ffdd338e8fb
+https://github.com/user-attachments/assets/d04da5bd-f007-4abe-a863-600823c65e16
 
 ## Table of Contents
 
@@ -30,11 +28,12 @@ This repository contains a native iOS application built with Swift, SwiftUI, Web
 
 ### Light Mode
 
-![Light-Mode](https://github.com/Min-Pyae/SmartRecycler/assets/86566662/34b9ef07-a982-4c7e-a9e4-04467fb0d34a)
+![Light-Mode](https://github.com/user-attachments/assets/03890821-7c48-4f64-9996-7d35e7866499)
+
 
 ### Dark Mode
 
-![Dark-Mode](https://github.com/Min-Pyae/SmartRecycler/assets/86566662/232fe4f4-bde3-4c68-96e5-2bedfd080710)
+![Dark-Mode](https://github.com/user-attachments/assets/1a661621-0ca0-4390-b6b2-371d2e426431)
 
 ## Technologies Used
 
