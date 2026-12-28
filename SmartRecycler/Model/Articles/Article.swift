@@ -14,6 +14,7 @@ struct Article: Identifiable, Decodable, Hashable {
     let webUrl: String
     let webPublicationDate: String
     var imageUrl: String?
+    var trailText: String?
     
     // COMPUTED PROPERTIES FOR FORMATTED DATE AND TIME
     var formattedDate: String {
@@ -54,6 +55,7 @@ struct Article: Identifiable, Decodable, Hashable {
     
     enum FieldsKeys: String, CodingKey {
         case thumbnail
+        case trailText
     }
     
     
@@ -67,6 +69,7 @@ struct Article: Identifiable, Decodable, Hashable {
         
         let fieldsContainer = try? container.nestedContainer(keyedBy: FieldsKeys.self, forKey: .fields)
         imageUrl = try fieldsContainer?.decodeIfPresent(String.self, forKey: .thumbnail)
+        trailText = try fieldsContainer?.decodeIfPresent(String.self, forKey: .trailText)
         
     }
     

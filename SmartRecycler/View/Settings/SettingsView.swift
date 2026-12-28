@@ -9,54 +9,78 @@ import SwiftUI
 
 struct SettingsView: View {
 
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.openURL) private var openURL
     @EnvironmentObject private var viewModel: SettingsViewModel
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    Toggle(isOn: $viewModel.isDarkMode) {
-                        Label("Dark mode", systemImage: "moon.fill")
-                    }
-                } header: {
-                    Text("Appearance")
-                }
-
-                Section {
-                    Toggle(isOn: $viewModel.isNotificationsEnabled) {
-                        Label("Notifications", systemImage: "bell.fill")
-                    }
-                } header: {
-                    Text("General")
-                }
-
-                Section {
-                    Toggle(isOn: $viewModel.isLocationTrackingEnabled) {
-                        Label("Location", systemImage: "location.fill")
-                    }
-                } header: {
-                    Text("Privacy")
-                }
-
-                Section {
-                    LabeledContent {
-                        Text("1.0.0")
-                            .foregroundStyle(.secondary)
+                    Picker(selection: $viewModel.appearance) {
+                        ForEach(AppearanceOption.allCases) { option in
+                            Text(option.title).tag(option)
+                        }
                     } label: {
-                        Label("Version", systemImage: "info.circle")
+                        Label("Appearance", systemImage: "circle.lefthalf.filled")
                     }
-                } header: {
-                    Text("About")
+                } footer: {
+                    Text("Choose light, dark, or match your iPhone’s system setting.")
+                }
+
+                Section {
+                    Toggle(isOn: notificationsBinding) {
+                        Label("Reminders", systemImage: "bell.fill")
+                    }
+
+                    if viewModel.notificationStatusText.contains("Denied") {
+                        Button {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                openURL(url)
+                            }
+                        } label: {
+                            Text("Open System Settings")
+                        }
+                    }
+                } footer: {
+                    Text("Allow notifications if you add recycling reminders later.")
+                }
+
+                Section {
+                    Toggle(isOn: $viewModel.hapticsEnabled) {
+                        Label("Haptic Feedback", systemImage: "hand.tap.fill")
+                    }
+                } footer: {
+                    Text("A short vibration when an item is recognized.")
+                }
+
+                Section {
+                    LabeledContent("Version") {
+                        Text(AppInfo.marketingVersion)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
             .navigationTitle("Settings")
+            .tint(AppTheme.primary)
         }
         .onAppear {
-            if UserDefaults.standard.object(forKey: "isDarkMode") == nil {
-                viewModel.isDarkMode = (colorScheme == .dark)
-            }
+            viewModel.applySavedAppearance()
         }
+        .task {
+            await viewModel.refreshNotificationStatus()
+        }
+        .onChange(of: viewModel.appearance) { _, _ in
+            viewModel.applySavedAppearance()
+        }
+    }
+
+    private var notificationsBinding: Binding<Bool> {
+        Binding(
+            get: { viewModel.notificationsOn },
+            set: { newValue in
+                Task { await viewModel.setNotifications(enabled: newValue) }
+            }
+        )
     }
 }
 

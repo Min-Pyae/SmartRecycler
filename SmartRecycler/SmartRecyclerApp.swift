@@ -7,18 +7,81 @@
 
 import SwiftUI
 
+private enum LaunchScreenMetrics {
+    static let logoSize: CGFloat = 320
+    static let minimumVisibleDuration: TimeInterval = 3.5
+}
+
+private final class LaunchClock {
+    static let shared = LaunchClock()
+    let startedAt = Date()
+    private init() {}
+}
+
 @main
 struct SmartRecyclerApp: App {
     @StateObject private var settingsViewModel = SettingsViewModel()
 
+    init() {
+        _ = LaunchClock.shared
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppRootView()
                 .environmentObject(settingsViewModel)
                 .tint(AppTheme.primary)
+                .preferredColorScheme(settingsViewModel.preferredColorScheme)
+        }
+    }
+}
+
+private struct AppRootView: View {
+    @EnvironmentObject private var settingsViewModel: SettingsViewModel
+
+    @State private var showLaunchSplash = true
+
+    var body: some View {
+        ZStack {
+            ContentView()
                 .onAppear {
                     settingsViewModel.applySavedAppearance()
                 }
+
+            if showLaunchSplash {
+                LaunchSplashView()
+                    .transition(.opacity)
+                    .zIndex(1)
+            }
         }
+        .task {
+            await dismissSplashWhenReady()
+        }
+    }
+
+    @MainActor
+    private func dismissSplashWhenReady() async {
+        let elapsed = Date().timeIntervalSince(LaunchClock.shared.startedAt)
+        let remaining = max(0, LaunchScreenMetrics.minimumVisibleDuration - elapsed)
+        if remaining > 0 {
+            try? await Task.sleep(for: .seconds(remaining))
+        }
+        withAnimation(.easeOut(duration: 0.45)) {
+            showLaunchSplash = false
+        }
+    }
+}
+
+/// Matches `Launch Screen.storyboard` so the handoff from the system launch screen feels seamless.
+private struct LaunchSplashView: View {
+    var body: some View {
+        Color.white
+            .ignoresSafeArea()
+            .overlay {
+                Image("SmartRecyclerLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: LaunchScreenMetrics.logoSize, height: LaunchScreenMetrics.logoSize)
+            }
     }
 }

@@ -6,23 +6,23 @@
 //
 
 import SwiftUI
+import UIKit
 
 class ImageClassifier: ObservableObject {
-    
-    @Published private var classifier = Classifier()
-    
-    var object: String? {
-        classifier.object
-    }
-    
-    var category: String? {
-        classifier.category
-    }
-        
+
+    @Published private(set) var object: String?
+
+    private var classifier = Classifier()
+
     func detect(uiImage: UIImage) {
-        guard let ciImage = CIImage (image: uiImage) else { return }
-        classifier.detectObject(ciImage: ciImage)
-        classifier.detectCategory(ciImage: ciImage)
+        guard let ciImage = UIImageOrientationHelper.ciImage(from: uiImage) else { return }
+
+        var next = classifier
+        next.classify(ciImage: ciImage)
+        classifier = next
+
+        DispatchQueue.main.async {
+            self.object = next.object
+        }
     }
-        
 }

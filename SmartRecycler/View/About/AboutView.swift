@@ -19,8 +19,8 @@ struct AboutView: View {
 
                     VStack(alignment: .leading, spacing: 16) {
                         SectionHeader("Features", systemImage: "star.fill")
-                        FeatureText(text: "Scan household items to learn about recyclable materials and disposal methods")
-                        FeatureText(text: "Watch DIY tutorials on recycling those scanned materials")
+                        FeatureText(text: "Scan household items to identify them and pull recycling guides from trusted sources")
+                        FeatureText(text: "Read environment news and watch tutorials matched to what you scanned")
                         FeatureText(text: "Read the latest news on the environment, recycling, and eco-friendly habits")
                     }
                     .padding()

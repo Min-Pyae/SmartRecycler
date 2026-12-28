@@ -14,7 +14,15 @@ struct ArticlesView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if viewModel.articles.isEmpty {
+                if viewModel.showsLoadingPlaceholder {
+                    VStack(spacing: 12) {
+                        ProgressView()
+                        Text("Loading articles…")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if viewModel.articles.isEmpty {
                     VStack(spacing: 12) {
                         Image(systemName: "newspaper")
                             .font(.largeTitle)
@@ -50,8 +58,8 @@ struct ArticlesView: View {
             .refreshable {
                 viewModel.fetchArticles()
             }
-            .onAppear {
-                if viewModel.articles.isEmpty {
+            .task {
+                if !viewModel.hasCompletedInitialFetch {
                     viewModel.fetchArticles()
                 }
             }

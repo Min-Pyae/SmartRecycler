@@ -16,6 +16,7 @@ struct CameraView: View {
 
     @ObservedObject var viewModel = CameraViewModel()
     @ObservedObject var homeViewModel = HomeViewModel()
+    @EnvironmentObject private var settingsViewModel: SettingsViewModel
 
     @State private var showHelpSheet = false
 
@@ -65,6 +66,11 @@ struct CameraView: View {
                 )
                 .presentationDragIndicator(.visible)
             }
+            .onChange(of: classifier.object) { _, newValue in
+                if newValue != nil {
+                    settingsViewModel.triggerSuccessHaptic()
+                }
+            }
         }
     }
 
@@ -92,7 +98,7 @@ struct CameraView: View {
                             .foregroundStyle(AppTheme.primary)
                         Text("Add a photo of one item")
                             .font(.headline)
-                        Text("A clear, single object works best for classification.")
+                        Text("We’ll identify it and pull recycling guides, articles, and videos online.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -109,23 +115,21 @@ struct CameraView: View {
 
     private func resultChip(identifiedObject: String) -> some View {
         let displayName = identifiedObject.scanDisplayName
-        let categoryName = classifier.category?.scanDisplayName
 
         return Button {
-            onTapLabel(object: identifiedObject)
+            openRecycleContent(for: identifiedObject)
         } label: {
-            HStack(spacing: 8) {
-                Image(systemName: "sparkle.magnifyingglass")
-                if let categoryName, !categoryName.isEmpty {
-                    Text("\(displayName) · \(categoryName)")
-                        .fontWeight(.semibold)
-                        .multilineTextAlignment(.center)
-                } else {
+            VStack(spacing: 4) {
+                HStack(spacing: 8) {
+                    Image(systemName: "sparkle.magnifyingglass")
                     Text(displayName)
                         .fontWeight(.semibold)
                         .multilineTextAlignment(.center)
+                    Image(systemName: "chevron.right.circle.fill")
                 }
-                Image(systemName: "chevron.right.circle.fill")
+                Text("Guides, news & videos")
+                    .font(.caption)
+                    .opacity(0.9)
             }
             .font(.subheadline)
             .foregroundStyle(.white)
@@ -136,6 +140,17 @@ struct CameraView: View {
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
         .buttonStyle(.plain)
+    }
+
+    private func openRecycleContent(for object: String) {
+        viewModel.fetchScanContent(object: object)
+
+        if let materialKey = RecycleContentSearch.homeMaterialName(for: object),
+           !SpecialDisposalTips.isLikelyElectronics(object) {
+            homeViewModel.filterMaterials(category: materialKey)
+        } else {
+            homeViewModel.filteredMaterial = nil
+        }
     }
 
     private var captureControls: some View {
@@ -158,7 +173,7 @@ struct CameraView: View {
             VStack(spacing: 8) {
                 Image(systemName: icon)
                     .font(.title2)
-                    .frame(width: prominent ? 64 : 52, height: prominent ? 64 : 52)
+                    .frame(width: prominent ? 64 : 52, height: prominent ? 52 : 52)
                     .background(prominent ? AppTheme.primary : AppTheme.accent)
                     .foregroundStyle(prominent ? Color.white : AppTheme.primaryDark)
                     .clipShape(Circle())
@@ -169,18 +184,9 @@ struct CameraView: View {
         }
         .buttonStyle(.plain)
     }
-
-    private func onTapLabel(object: String) {
-        viewModel.fetchVideos(searchQuery: object)
-
-        if classifier.category == "cardboard" {
-            homeViewModel.filterMaterials(category: "paper")
-        } else {
-            homeViewModel.filterMaterials(category: classifier.category ?? "")
-        }
-    }
 }
 
 #Preview {
     CameraView(classifier: ImageClassifier())
+        .environmentObject(SettingsViewModel())
 }

@@ -15,8 +15,8 @@ struct HelpSheetView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     Label(
-                        "The scanner uses on-device image classification to suggest a material type and show recycling tutorials.",
-                        systemImage: "cpu"
+                        "Your photo is labeled on-device so we know what to search for. Recycling guides, news, and videos come from The Guardian and YouTube—not from a bin-sorting model.",
+                        systemImage: "sparkle.magnifyingglass"
                     )
                     .font(.body)
                     .foregroundStyle(.secondary)
@@ -24,8 +24,8 @@ struct HelpSheetView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         SectionHeader("Tips", systemImage: "lightbulb.fill")
                         ChecklistRow(text: "Use one object per photo and center it in the frame.")
-                        ChecklistRow(text: "Good lighting and a plain background improve accuracy.")
-                        ChecklistRow(text: "Tap the result label to open disposal tips and DIY videos.")
+                        ChecklistRow(text: "Good lighting and a plain background help recognition.")
+                        ChecklistRow(text: "Tap the result to open articles, videos, and disposal tips for that item.")
                     }
                     .padding()
                     .appCard()

@@ -7,39 +7,25 @@
 
 import Foundation
 
-
+@MainActor
 class ArticlesViewModel: ObservableObject {
-    
+
     @Published var articles = [Article]()
-    
-    
-    // FUNCTION FOR FETCHING ARTICLES
+    @Published private(set) var isLoading = false
+    @Published private(set) var hasCompletedInitialFetch = false
+
+    var showsLoadingPlaceholder: Bool {
+        articles.isEmpty && (isLoading || !hasCompletedInitialFetch)
+    }
+
     func fetchArticles() {
-        guard !Secrets.guardianAPIKey.isEmpty else {
-            print("Add guardianAPIKey to SmartRecycler/Secrets.plist")
-            return
-        }
-
-        let urlString = "https://content.guardianapis.com/search?tag=environment/recycling&show-fields=thumbnail&page-size=100&api-key=\(Secrets.guardianAPIKey)"
-        
-        guard let url = URL(string: urlString) else { return }
-
-        URLSession.shared.dataTask(with: url) { data, response, error in
-            
-            if let data = data {
-                
-                if let response = try? JSONDecoder().decode(Response.self, from: data) {
-                    
-                    DispatchQueue.main.async {
-                        self.articles = response.response.results
-                    }
-                    
-                }
+        isLoading = true
+        GuardianAPIService.fetchEnvironmentFeed(pageSize: 100) { results in
+            Task { @MainActor in
+                self.articles = results
+                self.isLoading = false
+                self.hasCompletedInitialFetch = true
             }
-            
-        }.resume()
-        
+        }
     }
 }
-
-
