@@ -1,8 +1,7 @@
 # Smart Recycler
 
 A native iOS app that helps you scan household items and learn how to recycle or dispose of them responsibly.
-
-https://github.com/user-attachments/assets/d04da5bd-f007-4abe-a863-600823c65e16
+![Banner](https://github.com/user-attachments/assets/d04da5bd-f007-4abe-a863-600823c65e16)
 
 ## Table of Contents
 
