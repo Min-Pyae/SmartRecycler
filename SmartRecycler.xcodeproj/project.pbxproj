@@ -32,33 +32,33 @@
 		F1514D262BE005C400FF800D /* VideoPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1514D252BE005C400FF800D /* VideoPlayerView.swift */; };
 		F1514D282BE00D9400FF800D /* ScanDetailMaterialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1514D272BE00D9400FF800D /* ScanDetailMaterialView.swift */; };
 		F1A1A1A22E5F0002000A1A2 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A1A1A12E5F0001000A1A1 /* Secrets.swift */; };
+		F1APPINF022E5F000200APP2 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1APPINF012E5F000100APP1 /* AppInfo.swift */; };
 		F1C52AB32BDF069100AB5D8E /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C52AB22BDF069100AB5D8E /* HomeView.swift */; };
 		F1C52AB62BDF0E6C00AB5D8E /* Material.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C52AB52BDF0E6C00AB5D8E /* Material.swift */; };
 		F1C52AB92BDF0E9D00AB5D8E /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C52AB82BDF0E9D00AB5D8E /* HomeViewModel.swift */; };
 		F1C52ABB2BDF0F5700AB5D8E /* HomeItemRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C52ABA2BDF0F5700AB5D8E /* HomeItemRow.swift */; };
 		F1C52ABD2BDF0FC400AB5D8E /* HomeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C52ABC2BDF0FC400AB5D8E /* HomeDetailView.swift */; };
-		F1GUARD022E5F000200GUA2 /* GuardianAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1GUARD012E5F000100GUA1 /* GuardianAPIService.swift */; };
-		F1RCYCL022E5F000200RCY2 /* RecycleContentSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1RCYCL012E5F000100RCY1 /* RecycleContentSearch.swift */; };
-		F1SPECT022E5F000200SPE2 /* SpecialDisposalTips.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1SPECT012E5F000100SPE1 /* SpecialDisposalTips.swift */; };
-		F1SGUID022E5F000200GUI2 /* ScanGuidanceCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1SGUID012E5F000100GUI1 /* ScanGuidanceCopy.swift */; };
-		F1APPINF022E5F000200APP2 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1APPINF012E5F000100APP1 /* AppInfo.swift */; };
 		F1DETAL022E5F000200DET2 /* MaterialDetailContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DETAL012E5F000100DET1 /* MaterialDetailContent.swift */; };
-		F1INAPP022E5F000200WEB2 /* InAppWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1INAPP012E5F000100WEB1 /* InAppWebView.swift */; };
 		F1E8CBEC2BE289C70063C650 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F1E8CBEB2BE289C70063C650 /* Launch Screen.storyboard */; };
-		F1SECRT022E5F000200SEC2 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = F1SECRT012E5F000100SEC1 /* Secrets.plist */; };
-		F1THEME022E5F000200THE2 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1THEME012E5F000100THE1 /* AppTheme.swift */; };
+		F1GUARD022E5F000200GUA2 /* GuardianAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1GUARD012E5F000100GUA1 /* GuardianAPIService.swift */; };
+		F1INAPP022E5F000200WEB2 /* InAppWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1INAPP012E5F000100WEB1 /* InAppWebView.swift */; };
 		F1QUIZ022E5F000200QUIZ2 /* MaterialQuizQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1QUIZ012E5F000100QUIZ1 /* MaterialQuizQuestion.swift */; };
 		F1QUIZ062E5F000200QUIZ6 /* MaterialQuizBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1QUIZ052E5F000100QUIZ5 /* MaterialQuizBank.swift */; };
 		F1QUIZ082E5F000200QUIZ8 /* MaterialQuizProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1QUIZ072E5F000100QUIZ7 /* MaterialQuizProgressStore.swift */; };
 		F1QUIZ0A2E5F000200QUIZA /* MaterialQuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1QUIZ092E5F000100QUIZ9 /* MaterialQuizViewModel.swift */; };
 		F1QUIZ0C2E5F000200QUIZC /* MaterialQuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1QUIZ0B2E5F000100QUIZB /* MaterialQuizView.swift */; };
+		F1RCYCL022E5F000200RCY2 /* RecycleContentSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1RCYCL012E5F000100RCY1 /* RecycleContentSearch.swift */; };
+		F1RNOW022E5F000200NOW2 /* RecycleNowLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1RNOW012E5F000100NOW1 /* RecycleNowLinks.swift */; };
 		F1SCAN022E5F000200SCN2 /* ScanObjectContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1SCAN012E5F000100SCN1 /* ScanObjectContent.swift */; };
 		F1SCAN042E5F000400SCN4 /* ScanKnowledgeBase.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1SCAN032E5F000300SCN3 /* ScanKnowledgeBase.swift */; };
 		F1SCAN062E5F000600SCN6 /* MediaWikiHTTP.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1SCAN052E5F000500SCN5 /* MediaWikiHTTP.swift */; };
 		F1SCAN082E5F000800SCN8 /* WikipediaWikidataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1SCAN072E5F000700SCN7 /* WikipediaWikidataService.swift */; };
-		F1RNOW022E5F000200NOW2 /* RecycleNowLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1RNOW012E5F000100NOW1 /* RecycleNowLinks.swift */; };
 		F1SCAN0E2E5F000E00SCNE /* ScanEnrichmentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1SCAN0D2E5F000D00SCND /* ScanEnrichmentService.swift */; };
 		F1SCAN102E5F001000SCN10 /* YouTubeScanService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1SCAN0F2E5F000F00SCNF /* YouTubeScanService.swift */; };
+		F1SECRT022E5F000200SEC2 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = F1SECRT012E5F000100SEC1 /* Secrets.plist */; };
+		F1SGUID022E5F000200GUI2 /* ScanGuidanceCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1SGUID012E5F000100GUI1 /* ScanGuidanceCopy.swift */; };
+		F1SPECT022E5F000200SPE2 /* SpecialDisposalTips.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1SPECT012E5F000100SPE1 /* SpecialDisposalTips.swift */; };
+		F1THEME022E5F000200THE2 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1THEME012E5F000100THE1 /* AppTheme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -89,33 +89,33 @@
 		F1514D252BE005C400FF800D /* VideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerView.swift; sourceTree = "<group>"; };
 		F1514D272BE00D9400FF800D /* ScanDetailMaterialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanDetailMaterialView.swift; sourceTree = "<group>"; };
 		F1A1A1A12E5F0001000A1A1 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
+		F1APPINF012E5F000100APP1 /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
 		F1C52AB22BDF069100AB5D8E /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		F1C52AB52BDF0E6C00AB5D8E /* Material.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Material.swift; sourceTree = "<group>"; };
 		F1C52AB82BDF0E9D00AB5D8E /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		F1C52ABA2BDF0F5700AB5D8E /* HomeItemRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeItemRow.swift; sourceTree = "<group>"; };
 		F1C52ABC2BDF0FC400AB5D8E /* HomeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDetailView.swift; sourceTree = "<group>"; };
-		F1GUARD012E5F000100GUA1 /* GuardianAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuardianAPIService.swift; sourceTree = "<group>"; };
-		F1RCYCL012E5F000100RCY1 /* RecycleContentSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecycleContentSearch.swift; sourceTree = "<group>"; };
-		F1SPECT012E5F000100SPE1 /* SpecialDisposalTips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecialDisposalTips.swift; sourceTree = "<group>"; };
-		F1SGUID012E5F000100GUI1 /* ScanGuidanceCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanGuidanceCopy.swift; sourceTree = "<group>"; };
-		F1APPINF012E5F000100APP1 /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
 		F1DETAL012E5F000100DET1 /* MaterialDetailContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialDetailContent.swift; sourceTree = "<group>"; };
-		F1INAPP012E5F000100WEB1 /* InAppWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppWebView.swift; sourceTree = "<group>"; };
 		F1E8CBEB2BE289C70063C650 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
-		F1SECRT012E5F000100SEC1 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
-		F1THEME012E5F000100THE1 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		F1GUARD012E5F000100GUA1 /* GuardianAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuardianAPIService.swift; sourceTree = "<group>"; };
+		F1INAPP012E5F000100WEB1 /* InAppWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppWebView.swift; sourceTree = "<group>"; };
 		F1QUIZ012E5F000100QUIZ1 /* MaterialQuizQuestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialQuizQuestion.swift; sourceTree = "<group>"; };
 		F1QUIZ052E5F000100QUIZ5 /* MaterialQuizBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialQuizBank.swift; sourceTree = "<group>"; };
 		F1QUIZ072E5F000100QUIZ7 /* MaterialQuizProgressStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialQuizProgressStore.swift; sourceTree = "<group>"; };
 		F1QUIZ092E5F000100QUIZ9 /* MaterialQuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialQuizViewModel.swift; sourceTree = "<group>"; };
 		F1QUIZ0B2E5F000100QUIZB /* MaterialQuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialQuizView.swift; sourceTree = "<group>"; };
+		F1RCYCL012E5F000100RCY1 /* RecycleContentSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecycleContentSearch.swift; sourceTree = "<group>"; };
+		F1RNOW012E5F000100NOW1 /* RecycleNowLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecycleNowLinks.swift; sourceTree = "<group>"; };
 		F1SCAN012E5F000100SCN1 /* ScanObjectContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanObjectContent.swift; sourceTree = "<group>"; };
 		F1SCAN032E5F000300SCN3 /* ScanKnowledgeBase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanKnowledgeBase.swift; sourceTree = "<group>"; };
 		F1SCAN052E5F000500SCN5 /* MediaWikiHTTP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaWikiHTTP.swift; sourceTree = "<group>"; };
 		F1SCAN072E5F000700SCN7 /* WikipediaWikidataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikipediaWikidataService.swift; sourceTree = "<group>"; };
-		F1RNOW012E5F000100NOW1 /* RecycleNowLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecycleNowLinks.swift; sourceTree = "<group>"; };
 		F1SCAN0D2E5F000D00SCND /* ScanEnrichmentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanEnrichmentService.swift; sourceTree = "<group>"; };
 		F1SCAN0F2E5F000F00SCNF /* YouTubeScanService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeScanService.swift; sourceTree = "<group>"; };
+		F1SECRT012E5F000100SEC1 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
+		F1SGUID012E5F000100GUI1 /* ScanGuidanceCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanGuidanceCopy.swift; sourceTree = "<group>"; };
+		F1SPECT012E5F000100SPE1 /* SpecialDisposalTips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecialDisposalTips.swift; sourceTree = "<group>"; };
+		F1THEME012E5F000100THE1 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -183,22 +183,6 @@
 			path = Model;
 			sourceTree = "<group>";
 		};
-		F1QUIZ0D2E5F000300QUIZD /* Quiz */ = {
-			isa = PBXGroup;
-			children = (
-				F1QUIZ012E5F000100QUIZ1 /* MaterialQuizQuestion.swift */,
-			);
-			path = Quiz;
-			sourceTree = "<group>";
-		};
-		F1SCAN112E5F001100SCN11 /* Scan */ = {
-			isa = PBXGroup;
-			children = (
-				F1SCAN012E5F000100SCN1 /* ScanObjectContent.swift */,
-			);
-			path = Scan;
-			sourceTree = "<group>";
-		};
 		F13C6FE92BBB1DAE001321EB /* Articles */ = {
 			isa = PBXGroup;
 			children = (
@@ -232,14 +216,6 @@
 				F1QUIZ0E2E5F000300QUIZE /* Quiz */,
 			);
 			path = ViewModel;
-			sourceTree = "<group>";
-		};
-		F1QUIZ0E2E5F000300QUIZE /* Quiz */ = {
-			isa = PBXGroup;
-			children = (
-				F1QUIZ092E5F000100QUIZ9 /* MaterialQuizViewModel.swift */,
-			);
-			path = Quiz;
 			sourceTree = "<group>";
 		};
 		F13C6FF42BBB48D4001321EB /* Articles */ = {
@@ -279,23 +255,6 @@
 				F1SGUID012E5F000100GUI1 /* ScanGuidanceCopy.swift */,
 			);
 			path = Camera;
-			sourceTree = "<group>";
-		};
-		F1SERVIC32E5F000300SER3 /* Services */ = {
-			isa = PBXGroup;
-			children = (
-				F1GUARD012E5F000100GUA1 /* GuardianAPIService.swift */,
-				F1RCYCL012E5F000100RCY1 /* RecycleContentSearch.swift */,
-				F1QUIZ052E5F000100QUIZ5 /* MaterialQuizBank.swift */,
-				F1QUIZ072E5F000100QUIZ7 /* MaterialQuizProgressStore.swift */,
-				F1SCAN032E5F000300SCN3 /* ScanKnowledgeBase.swift */,
-				F1SCAN052E5F000500SCN5 /* MediaWikiHTTP.swift */,
-				F1SCAN072E5F000700SCN7 /* WikipediaWikidataService.swift */,
-				F1SCAN0D2E5F000D00SCND /* ScanEnrichmentService.swift */,
-				F1SCAN0F2E5F000F00SCNF /* YouTubeScanService.swift */,
-				F1RNOW012E5F000100NOW1 /* RecycleNowLinks.swift */,
-			);
-			path = Services;
 			sourceTree = "<group>";
 		};
 		F1514D132BDFEC1D00FF800D /* MLModel */ = {
@@ -385,6 +344,47 @@
 				F1C52AB82BDF0E9D00AB5D8E /* HomeViewModel.swift */,
 			);
 			path = Home;
+			sourceTree = "<group>";
+		};
+		F1QUIZ0D2E5F000300QUIZD /* Quiz */ = {
+			isa = PBXGroup;
+			children = (
+				F1QUIZ012E5F000100QUIZ1 /* MaterialQuizQuestion.swift */,
+			);
+			path = Quiz;
+			sourceTree = "<group>";
+		};
+		F1QUIZ0E2E5F000300QUIZE /* Quiz */ = {
+			isa = PBXGroup;
+			children = (
+				F1QUIZ092E5F000100QUIZ9 /* MaterialQuizViewModel.swift */,
+			);
+			path = Quiz;
+			sourceTree = "<group>";
+		};
+		F1SCAN112E5F001100SCN11 /* Scan */ = {
+			isa = PBXGroup;
+			children = (
+				F1SCAN012E5F000100SCN1 /* ScanObjectContent.swift */,
+			);
+			path = Scan;
+			sourceTree = "<group>";
+		};
+		F1SERVIC32E5F000300SER3 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F1GUARD012E5F000100GUA1 /* GuardianAPIService.swift */,
+				F1RCYCL012E5F000100RCY1 /* RecycleContentSearch.swift */,
+				F1QUIZ052E5F000100QUIZ5 /* MaterialQuizBank.swift */,
+				F1QUIZ072E5F000100QUIZ7 /* MaterialQuizProgressStore.swift */,
+				F1SCAN032E5F000300SCN3 /* ScanKnowledgeBase.swift */,
+				F1SCAN052E5F000500SCN5 /* MediaWikiHTTP.swift */,
+				F1SCAN072E5F000700SCN7 /* WikipediaWikidataService.swift */,
+				F1SCAN0D2E5F000D00SCND /* ScanEnrichmentService.swift */,
+				F1SCAN0F2E5F000F00SCNF /* YouTubeScanService.swift */,
+				F1RNOW012E5F000100NOW1 /* RecycleNowLinks.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 		F1SHARE032E5F000300SHAR3 /* Shared */ = {
@@ -666,6 +666,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"SmartRecycler/Preview Content\"";
+				DEVELOPMENT_TEAM = CARBM63FQD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Smart Recycler";
@@ -700,6 +701,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"SmartRecycler/Preview Content\"";
+				DEVELOPMENT_TEAM = CARBM63FQD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Smart Recycler";
