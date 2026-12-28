@@ -32,7 +32,9 @@ struct CameraView: View {
 
                 scanAccuracyReminder
 
-                captureControls
+                if uiImage == nil {
+                    captureControls
+                }
             }
             .padding()
             .background(AppTheme.screenBackground)
@@ -43,7 +45,9 @@ struct CameraView: View {
                     Button {
                         showHelpSheet = true
                     } label: {
-                        Image(systemName: "questionmark.circle")
+                        Label("How it works", systemImage: "questionmark.circle")
+                            .font(.caption)
+                            .labelStyle(.titleAndIcon)
                     }
                 }
             }
@@ -141,25 +145,26 @@ struct CameraView: View {
         return Button {
             openRecycleContent(for: identifiedObject)
         } label: {
-            VStack(spacing: 4) {
-                HStack(spacing: 8) {
+            VStack(spacing: 2) {
+                HStack(spacing: 6) {
                     Image(systemName: "sparkle.magnifyingglass")
+                        .font(.caption)
                     Text(displayName)
-                        .fontWeight(.semibold)
+                        .font(.caption.weight(.semibold))
                         .multilineTextAlignment(.center)
                     Image(systemName: "chevron.right.circle.fill")
+                        .font(.caption)
                 }
                 Text("Guides, news & videos")
-                    .font(.caption)
+                    .font(.caption2)
                     .opacity(0.9)
             }
-            .font(.subheadline)
             .foregroundStyle(.white)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, alignment: .center)
             .background(AppTheme.primary.gradient)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .buttonStyle(.plain)
     }

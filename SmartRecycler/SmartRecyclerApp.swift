@@ -82,6 +82,7 @@ private struct LaunchSplashView: View {
                 VStack(spacing: LaunchScreenMetrics.titleLogoSpacing) {
                     Image("SmartRecyclerLogo")
                         .resizable()
+                        .interpolation(.high)
                         .scaledToFit()
                         .frame(width: LaunchScreenMetrics.logoSize, height: LaunchScreenMetrics.logoSize)
 
