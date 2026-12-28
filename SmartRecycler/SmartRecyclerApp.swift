@@ -9,7 +9,8 @@ import SwiftUI
 
 private enum LaunchScreenMetrics {
     static let logoSize: CGFloat = 320
-    static let minimumVisibleDuration: TimeInterval = 3.5
+    static let titleLogoSpacing: CGFloat = 16
+    static let minimumVisibleDuration: TimeInterval = 2.5
 }
 
 private final class LaunchClock {
@@ -78,10 +79,17 @@ private struct LaunchSplashView: View {
         Color.white
             .ignoresSafeArea()
             .overlay {
-                Image("SmartRecyclerLogo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: LaunchScreenMetrics.logoSize, height: LaunchScreenMetrics.logoSize)
+                VStack(spacing: LaunchScreenMetrics.titleLogoSpacing) {
+                    Image("SmartRecyclerLogo")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: LaunchScreenMetrics.logoSize, height: LaunchScreenMetrics.logoSize)
+
+                    Text("Smart Recycler")
+                        .font(.system(size: 26, weight: .semibold))
+                        .foregroundStyle(AppTheme.primary)
+                }
+                .offset(y: -20)
             }
     }
 }

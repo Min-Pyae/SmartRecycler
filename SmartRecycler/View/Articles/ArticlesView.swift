@@ -10,6 +10,7 @@ import SwiftUI
 struct ArticlesView: View {
 
     @ObservedObject var viewModel = ArticlesViewModel()
+    @State private var showCopiedToast = false
 
     var body: some View {
         NavigationStack {
@@ -41,7 +42,7 @@ struct ArticlesView: View {
                         LazyVStack(spacing: 16) {
                             ForEach(viewModel.articles) { article in
                                 NavigationLink(value: article) {
-                                    ArticleCard(article: article)
+                                    ArticleCard(article: article, onCopyLink: showCopiedConfirmation)
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -50,6 +51,7 @@ struct ArticlesView: View {
                     }
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(AppTheme.screenBackground)
             .navigationTitle("Articles")
             .navigationDestination(for: Article.self) { article in
@@ -63,12 +65,34 @@ struct ArticlesView: View {
                     viewModel.fetchArticles()
                 }
             }
+            .overlay {
+                if showCopiedToast {
+                    Text("Copied")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 12)
+                        .background(.regularMaterial)
+                        .clipShape(Capsule())
+                        .shadow(color: .black.opacity(0.15), radius: 10, y: 4)
+                        .transition(.scale.combined(with: .opacity))
+                }
+            }
+            .animation(.easeInOut(duration: 0.2), value: showCopiedToast)
+        }
+    }
+
+    private func showCopiedConfirmation() {
+        showCopiedToast = true
+        Task {
+            try? await Task.sleep(for: .seconds(1.4))
+            showCopiedToast = false
         }
     }
 }
 
 private struct ArticleCard: View {
     let article: Article
+    var onCopyLink: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -104,6 +128,7 @@ private struct ArticleCard: View {
 
                     Button {
                         UIPasteboard.general.url = url
+                        onCopyLink()
                     } label: {
                         Label("Copy link", systemImage: "link")
                             .font(.caption.weight(.medium))

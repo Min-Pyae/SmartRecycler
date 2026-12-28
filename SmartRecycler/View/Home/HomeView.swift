@@ -10,6 +10,7 @@ import SwiftUI
 struct HomeView: View {
 
     @ObservedObject var viewModel = HomeViewModel()
+    @ObservedObject private var quizProgress = MaterialQuizProgressStore.shared
 
     private let columns = [
         GridItem(.flexible(), spacing: 16),
@@ -21,6 +22,8 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     homeHeader
+
+                    MaterialQuizHubCard(progressStore: quizProgress)
 
                     LazyVGrid(columns: columns, spacing: 16) {
                         ForEach(viewModel.materials) { material in
@@ -44,7 +47,7 @@ struct HomeView: View {
     private var homeHeader: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Recycle smarter")
-                .font(.largeTitle)
+                .font(.title2)
                 .fontWeight(.bold)
             Text("Explore common materials and learn how to dispose of them responsibly.")
                 .font(.subheadline)

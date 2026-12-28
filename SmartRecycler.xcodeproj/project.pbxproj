@@ -45,6 +45,11 @@
 		F1E8CBEC2BE289C70063C650 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F1E8CBEB2BE289C70063C650 /* Launch Screen.storyboard */; };
 		F1SECRT022E5F000200SEC2 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = F1SECRT012E5F000100SEC1 /* Secrets.plist */; };
 		F1THEME022E5F000200THE2 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1THEME012E5F000100THE1 /* AppTheme.swift */; };
+		F1QUIZ022E5F000200QUIZ2 /* MaterialQuizQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1QUIZ012E5F000100QUIZ1 /* MaterialQuizQuestion.swift */; };
+		F1QUIZ062E5F000200QUIZ6 /* MaterialQuizBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1QUIZ052E5F000100QUIZ5 /* MaterialQuizBank.swift */; };
+		F1QUIZ082E5F000200QUIZ8 /* MaterialQuizProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1QUIZ072E5F000100QUIZ7 /* MaterialQuizProgressStore.swift */; };
+		F1QUIZ0A2E5F000200QUIZA /* MaterialQuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1QUIZ092E5F000100QUIZ9 /* MaterialQuizViewModel.swift */; };
+		F1QUIZ0C2E5F000200QUIZC /* MaterialQuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1QUIZ0B2E5F000100QUIZB /* MaterialQuizView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -88,6 +93,11 @@
 		F1E8CBEB2BE289C70063C650 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
 		F1SECRT012E5F000100SEC1 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
 		F1THEME012E5F000100THE1 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		F1QUIZ012E5F000100QUIZ1 /* MaterialQuizQuestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialQuizQuestion.swift; sourceTree = "<group>"; };
+		F1QUIZ052E5F000100QUIZ5 /* MaterialQuizBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialQuizBank.swift; sourceTree = "<group>"; };
+		F1QUIZ072E5F000100QUIZ7 /* MaterialQuizProgressStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialQuizProgressStore.swift; sourceTree = "<group>"; };
+		F1QUIZ092E5F000100QUIZ9 /* MaterialQuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialQuizViewModel.swift; sourceTree = "<group>"; };
+		F1QUIZ0B2E5F000100QUIZB /* MaterialQuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialQuizView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -149,8 +159,17 @@
 				F1C52AB42BDF0E5800AB5D8E /* Home */,
 				F1514D0B2BDFB86200FF800D /* Articles */,
 				F1514D0C2BDFB86C00FF800D /* Camera */,
+				F1QUIZ0D2E5F000300QUIZD /* Quiz */,
 			);
 			path = Model;
+			sourceTree = "<group>";
+		};
+		F1QUIZ0D2E5F000300QUIZD /* Quiz */ = {
+			isa = PBXGroup;
+			children = (
+				F1QUIZ012E5F000100QUIZ1 /* MaterialQuizQuestion.swift */,
+			);
+			path = Quiz;
 			sourceTree = "<group>";
 		};
 		F13C6FE92BBB1DAE001321EB /* Articles */ = {
@@ -183,8 +202,17 @@
 				F13C6FF42BBB48D4001321EB /* Articles */,
 				F1514D1D2BDFFEC600FF800D /* Settings */,
 				F1514D202BE001CA00FF800D /* Camera */,
+				F1QUIZ0E2E5F000300QUIZE /* Quiz */,
 			);
 			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		F1QUIZ0E2E5F000300QUIZE /* Quiz */ = {
+			isa = PBXGroup;
+			children = (
+				F1QUIZ092E5F000100QUIZ9 /* MaterialQuizViewModel.swift */,
+			);
+			path = Quiz;
 			sourceTree = "<group>";
 		};
 		F13C6FF42BBB48D4001321EB /* Articles */ = {
@@ -230,6 +258,8 @@
 			children = (
 				F1GUARD012E5F000100GUA1 /* GuardianAPIService.swift */,
 				F1RCYCL012E5F000100RCY1 /* RecycleContentSearch.swift */,
+				F1QUIZ052E5F000100QUIZ5 /* MaterialQuizBank.swift */,
+				F1QUIZ072E5F000100QUIZ7 /* MaterialQuizProgressStore.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -302,6 +332,7 @@
 				F1C52AB22BDF069100AB5D8E /* HomeView.swift */,
 				F1C52ABA2BDF0F5700AB5D8E /* HomeItemRow.swift */,
 				F1C52ABC2BDF0FC400AB5D8E /* HomeDetailView.swift */,
+				F1QUIZ0B2E5F000100QUIZB /* MaterialQuizView.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -449,6 +480,11 @@
 				F1514D262BE005C400FF800D /* VideoPlayerView.swift in Sources */,
 				F1514D102BDFB89E00FF800D /* Video.swift in Sources */,
 				F1514D1F2BDFFEDD00FF800D /* SettingsViewModel.swift in Sources */,
+				F1QUIZ022E5F000200QUIZ2 /* MaterialQuizQuestion.swift in Sources */,
+				F1QUIZ062E5F000200QUIZ6 /* MaterialQuizBank.swift in Sources */,
+				F1QUIZ082E5F000200QUIZ8 /* MaterialQuizProgressStore.swift in Sources */,
+				F1QUIZ0A2E5F000200QUIZA /* MaterialQuizViewModel.swift in Sources */,
+				F1QUIZ0C2E5F000200QUIZC /* MaterialQuizView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

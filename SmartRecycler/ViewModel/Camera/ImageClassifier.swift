@@ -25,4 +25,9 @@ class ImageClassifier: ObservableObject {
             self.object = next.object
         }
     }
+
+    func reset() {
+        object = nil
+        classifier = Classifier()
+    }
 }

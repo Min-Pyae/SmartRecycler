@@ -33,7 +33,7 @@ enum SpecialDisposalTips {
         if name.contains("phone") || name.contains("cellular") || name.contains("iphone") || name.contains("tablet") {
             return SpecialDisposalGuide(
                 title: "Phones & tablets",
-                summary: "Treat as e-waste—never put them in household recycling bins.",
+                summary: "Treat as e-waste. Never put phones or tablets in household recycling bins.",
                 tips: [
                     "Erase personal data and remove SIM or memory cards if applicable.",
                     "Many phone stores and councils offer free small-electronics recycling.",
@@ -63,7 +63,7 @@ enum SpecialDisposalTips {
                 tips: [
                     "Check manufacturer mail-back or trade-in programs.",
                     "Donate working gear to refurbishment charities when possible.",
-                    "Do not break CRT or LCD screens—bring them whole to e-waste collection.",
+                    "Do not break CRT or LCD screens. Bring them whole to e-waste collection.",
                 ],
                 learnMoreURL: URL(string: "https://www.epa.gov/recycle/electronics-donation-and-recycling")
             )

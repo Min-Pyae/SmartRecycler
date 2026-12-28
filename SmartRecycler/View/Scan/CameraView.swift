@@ -30,6 +30,8 @@ struct CameraView: View {
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
 
+                scanAccuracyReminder
+
                 captureControls
             }
             .padding()
@@ -47,7 +49,7 @@ struct CameraView: View {
             }
             .sheet(isPresented: $showHelpSheet) {
                 HelpSheetView(show: $showHelpSheet)
-                    .presentationDetents([.medium])
+                    .presentationDetents([.large])
                     .presentationDragIndicator(.visible)
             }
             .sheet(isPresented: $showImagePicker) {
@@ -75,42 +77,62 @@ struct CameraView: View {
     }
 
     private var scanPreview: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous)
-                .fill(AppTheme.cardBackground)
-                .overlay {
-                    RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous)
-                        .strokeBorder(style: StrokeStyle(lineWidth: 2, dash: [8, 6]))
-                        .foregroundStyle(AppTheme.primary.opacity(0.6))
-                }
+        ZStack(alignment: .topTrailing) {
+            ZStack {
+                RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous)
+                    .fill(AppTheme.cardBackground)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous)
+                            .strokeBorder(style: StrokeStyle(lineWidth: 2, dash: [8, 6]))
+                            .foregroundStyle(AppTheme.primary.opacity(0.6))
+                    }
 
-            Group {
-                if let uiImage = uiImage {
-                    Image(uiImage: uiImage)
-                        .resizable()
-                        .scaledToFit()
-                        .padding(16)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                } else {
+                Group {
+                    if let uiImage = uiImage {
+                        Image(uiImage: uiImage)
+                            .resizable()
+                            .scaledToFit()
+                            .padding(16)
+                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    } else {
                     VStack(spacing: 12) {
                         Image(systemName: "viewfinder")
                             .font(.system(size: 44))
                             .foregroundStyle(AppTheme.primary)
                         Text("Add a photo of one item")
                             .font(.headline)
-                        Text("We’ll identify it and pull recycling guides, articles, and videos online.")
+                        Text("We’ll suggest guides, articles, and videos for that item.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal)
                     }
                     .padding()
+                    }
                 }
+            }
+
+            if uiImage != nil {
+                Button(action: clearScan) {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.title2)
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(.white, Color.black.opacity(0.45))
+                }
+                .buttonStyle(.plain)
+                .padding(12)
+                .accessibilityLabel("Remove photo")
             }
         }
         .frame(maxWidth: .infinity)
         .frame(minHeight: 320)
         .appCard()
+    }
+
+    private func clearScan() {
+        uiImage = nil
+        classifier.reset()
+        homeViewModel.filteredMaterial = nil
     }
 
     private func resultChip(identifiedObject: String) -> some View {
@@ -151,6 +173,23 @@ struct CameraView: View {
         } else {
             homeViewModel.filteredMaterial = nil
         }
+    }
+
+    private var scanAccuracyReminder: some View {
+        Label {
+            Text("Labels can be wrong. Check material and disposal with your local recycling rules.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(.orange)
+        }
+        .labelStyle(.titleAndIcon)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(AppTheme.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private var captureControls: some View {

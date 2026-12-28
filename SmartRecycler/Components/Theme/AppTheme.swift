@@ -10,7 +10,15 @@ enum AppTheme {
     static let primaryDark = Color(red: 0.12, green: 0.48, blue: 0.32)
     static let accent = Color(red: 0.85, green: 0.94, blue: 0.88)
     static let cardBackground = Color(.secondarySystemGroupedBackground)
+    static let nestedCardBackground = Color(.tertiarySystemGroupedBackground)
     static let screenBackground = Color(.systemGroupedBackground)
+
+    static func tierSelectionFill(colorScheme: ColorScheme, selected: Bool) -> Color {
+        if selected {
+            return colorScheme == .dark ? primary.opacity(0.28) : accent
+        }
+        return nestedCardBackground
+    }
 
     static let cardCornerRadius: CGFloat = 16
     static let cardShadowRadius: CGFloat = 8
@@ -25,6 +33,22 @@ struct PrimaryButtonStyle: ButtonStyle {
             .padding(.vertical, 14)
             .background(AppTheme.primary.opacity(configuration.isPressed ? 0.85 : 1))
             .clipShape(RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous))
+    }
+}
+
+struct SecondaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .foregroundStyle(AppTheme.primaryDark)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+            .background(AppTheme.cardBackground.opacity(configuration.isPressed ? 0.85 : 1))
+            .clipShape(RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous)
+                    .strokeBorder(AppTheme.primary.opacity(0.45), lineWidth: 1.5)
+            }
     }
 }
 

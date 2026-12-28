@@ -18,10 +18,15 @@ struct ScanDetailSheetView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     if !cameraViewModel.scannedItemName.isEmpty {
-                        Text(cameraViewModel.scannedItemName.scanDisplayName)
-                            .font(.title2)
-                            .fontWeight(.bold)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(cameraViewModel.scannedItemName.scanDisplayName)
+                                .font(.title2)
+                                .fontWeight(.bold)
+                            Text("Detected label. Check local rules before you recycle.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
 
                     if let guide = SpecialDisposalTips.guide(for: cameraViewModel.scannedItemName) {

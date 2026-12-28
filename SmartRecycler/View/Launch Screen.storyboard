@@ -16,18 +16,26 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SmartRecyclerLogo" translatesAutoresizingMaskIntoConstraints="NO" id="Obx-Vf-Je6">
-                                <rect key="frame" x="36.666666666666686" y="266" width="320" height="320"/>
+                                <rect key="frame" x="36.666666666666686" y="238" width="320" height="320"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="320" id="logo-width"/>
                                     <constraint firstAttribute="height" constant="320" id="logo-height"/>
                                 </constraints>
                             </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Smart Recycler" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sr-launch-title">
+                                <rect key="frame" x="96.666666666666686" y="574" width="200" height="31"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="26"/>
+                                <color key="textColor" red="0.17999999999999999" green="0.65000000000000002" blue="0.41999999999999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="Bcu-3y-fUS"/>
                         <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="Obx-Vf-Je6" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="993-HA-Sm4"/>
+                            <constraint firstItem="Obx-Vf-Je6" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" constant="-20" id="993-HA-Sm4"/>
                             <constraint firstItem="Obx-Vf-Je6" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="lco-AU-itA"/>
+                            <constraint firstItem="sr-launch-title" firstAttribute="top" secondItem="Obx-Vf-Je6" secondAttribute="bottom" constant="16" id="sr-title-below-logo"/>
+                            <constraint firstItem="sr-launch-title" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="sr-title-center-x"/>
                         </constraints>
                     </view>
                 </viewController>

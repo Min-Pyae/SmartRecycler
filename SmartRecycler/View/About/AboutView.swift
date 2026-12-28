@@ -20,6 +20,7 @@ struct AboutView: View {
                     VStack(alignment: .leading, spacing: 16) {
                         SectionHeader("Features", systemImage: "star.fill")
                         FeatureText(text: "Scan household items to identify them and pull recycling guides from trusted sources")
+                        FeatureText(text: "Take materials quizzes, earn Eco Points, and unlock harder levels")
                         FeatureText(text: "Read environment news and watch tutorials matched to what you scanned")
                         FeatureText(text: "Read the latest news on the environment, recycling, and eco-friendly habits")
                     }
@@ -29,7 +30,7 @@ struct AboutView: View {
 
                     VStack(alignment: .leading, spacing: 12) {
                         SectionHeader("Our mission", systemImage: "globe.americas.fill")
-                        Text("Smart Recycler helps you dispose of everyday items in a more sustainable way—with quick scans, clear guidance, and trusted resources.")
+                        Text("Smart Recycler helps you sort everyday items with quick scans, clear guidance, and trusted resources.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -47,7 +48,7 @@ struct AboutView: View {
     private var aboutHeader: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Smart Recycler")
-                .font(.largeTitle)
+                .font(.title2)
                 .fontWeight(.bold)
                 .foregroundStyle(.primary)
 

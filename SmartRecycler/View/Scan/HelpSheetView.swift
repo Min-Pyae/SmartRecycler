@@ -15,11 +15,19 @@ struct HelpSheetView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     Label(
-                        "Your photo is labeled on-device so we know what to search for. Recycling guides, news, and videos come from The Guardian and YouTube—not from a bin-sorting model.",
+                        "We label your photo on device to pick searches. Guides, news, and videos come from The Guardian and YouTube, not a bin-sorting model.",
                         systemImage: "sparkle.magnifyingglass"
                     )
                     .font(.body)
                     .foregroundStyle(.secondary)
+
+                    VStack(alignment: .leading, spacing: 12) {
+                        SectionHeader("Accuracy", systemImage: "exclamationmark.triangle.fill")
+                        ChecklistRow(text: "On-device recognition can mislabel mixed packaging, electronics, or odd angles.")
+                        ChecklistRow(text: "Use results as a starting point. Follow your council’s bin rules.")
+                    }
+                    .padding()
+                    .appCard()
 
                     VStack(alignment: .leading, spacing: 12) {
                         SectionHeader("Tips", systemImage: "lightbulb.fill")
