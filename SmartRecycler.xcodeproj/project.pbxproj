@@ -672,6 +672,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Smart Recycler";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Smart Recycler uses the camera so you can photograph a household item and get on-device recycling and disposal guidance. Photos are used only for recognition in the app and are not uploaded for this scan.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Smart Recycler needs access to your photo library when you choose an existing picture to scan for recycling guidance.";
 				INFOPLIST_KEY_NSUserNotificationsUsageDescription = "Smart Recycler uses notifications for optional recycling reminders.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -707,6 +708,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Smart Recycler";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Smart Recycler uses the camera so you can photograph a household item and get on-device recycling and disposal guidance. Photos are used only for recognition in the app and are not uploaded for this scan.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Smart Recycler needs access to your photo library when you choose an existing picture to scan for recycling guidance.";
 				INFOPLIST_KEY_NSUserNotificationsUsageDescription = "Smart Recycler uses notifications for optional recycling reminders.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
