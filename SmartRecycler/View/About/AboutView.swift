@@ -21,7 +21,7 @@ struct AboutView: View {
                         SectionHeader("Features", systemImage: "star.fill")
                         FeatureText(text: "Scan household items to identify them and pull recycling guides from trusted sources")
                         FeatureText(text: "Take materials quizzes, earn Eco Points, and unlock harder levels")
-                        FeatureText(text: "Read environment news and watch tutorials matched to what you scanned")
+                        FeatureText(text: "Read environment news and watch recycling videos matched to what you scanned")
                         FeatureText(text: "Read the latest news on the environment, recycling, and eco-friendly habits")
                     }
                     .padding()

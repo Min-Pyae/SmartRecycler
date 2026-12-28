@@ -15,7 +15,7 @@ struct HelpSheetView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     Label(
-                        "We label your photo on device to pick searches. Guides, news, and videos come from The Guardian and YouTube, not a bin-sorting model.",
+                        "We label your photo on device, then show material and recycling guidance plus Wikipedia, Recycle Now, WRAP, The Guardian, and YouTube where relevant. Most pages stay in the app. This is not a council bin-sorting service.",
                         systemImage: "sparkle.magnifyingglass"
                     )
                     .font(.body)
@@ -23,8 +23,9 @@ struct HelpSheetView: View {
 
                     VStack(alignment: .leading, spacing: 12) {
                         SectionHeader("Accuracy", systemImage: "exclamationmark.triangle.fill")
-                        ChecklistRow(text: "On-device recognition can mislabel mixed packaging, electronics, or odd angles.")
-                        ChecklistRow(text: "Use results as a starting point. Follow your council’s bin rules.")
+                        ChecklistRow(text: ScanGuidanceCopy.householdReminder)
+                        ChecklistRow(text: "Recognition uses a general photo model, not your council’s official sorter.")
+                        ChecklistRow(text: "Use results as a starting point and follow your local bin rules.")
                     }
                     .padding()
                     .appCard()

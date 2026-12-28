@@ -17,17 +17,20 @@ struct VideoPlayerView: View {
 
     var body: some View {
         VideoPlayerWebView(videoID: videoID)
-            .navigationTitle("Tutorial")
+            .navigationTitle("Related video")
             .navigationBarTitleDisplayMode(.inline)
             .background(Color.black)
             .toolbar {
                 if let watchURL {
                     ToolbarItem(placement: .topBarTrailing) {
-                        Link(destination: watchURL) {
-                            Label("YouTube", systemImage: "arrow.up.right.square")
+                        NavigationLink(value: InAppWebDestination(url: watchURL, title: "YouTube")) {
+                            Label("YouTube", systemImage: "safari")
                         }
                     }
                 }
+            }
+            .navigationDestination(for: InAppWebDestination.self) { destination in
+                InAppWebScreen(url: destination.url, title: destination.title)
             }
     }
 }

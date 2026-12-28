@@ -5,11 +5,19 @@
 
 import SwiftUI
 
+enum MaterialHeroStyle {
+    /// Home material detail — centered material name.
+    case home
+    /// Scan result — leading “Category: …” under the artwork.
+    case scanCategory
+}
+
 struct MaterialHeroView: View {
     let material: Material
+    var style: MaterialHeroStyle = .home
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(alignment: style == .scanCategory ? .leading : .center, spacing: 12) {
             Image(material.imageName)
                 .resizable()
                 .scaledToFit()
@@ -25,9 +33,18 @@ struct MaterialHeroView: View {
                 )
                 .clipShape(RoundedRectangle(cornerRadius: AppTheme.cardCornerRadius, style: .continuous))
 
-            Text(material.name)
-                .font(.title)
-                .fontWeight(.bold)
+            Group {
+                if style == .scanCategory {
+                    Text("Category: \(material.name)")
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                } else {
+                    Text(material.name)
+                        .font(.title)
+                        .fontWeight(.bold)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: style == .scanCategory ? .leading : .center)
         }
     }
 }
@@ -35,6 +52,7 @@ struct MaterialHeroView: View {
 struct MaterialDetailSections: View {
     let material: Material
     var showFoundIn: Bool = true
+    var showRecyclingTips: Bool = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -55,12 +73,14 @@ struct MaterialDetailSections: View {
                 }
             }
 
-            detailCard(title: "Recycling tips", icon: "leaf.fill") {
-                ForEach(material.tips, id: \.self) { item in
-                    Text(item)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+            if showRecyclingTips {
+                detailCard(title: "Recycling tips", icon: "leaf.fill") {
+                    ForEach(material.tips, id: \.self) { item in
+                        Text(item)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
             }
         }

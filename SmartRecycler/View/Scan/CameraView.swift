@@ -65,12 +65,9 @@ struct CameraView: View {
                     }
             }
             .sheet(isPresented: $viewModel.showDetailSheet) {
-                ScanDetailSheetView(
-                    videos: $viewModel.videos,
-                    category: homeViewModel.filteredMaterial,
-                    cameraViewModel: viewModel
-                )
-                .presentationDragIndicator(.visible)
+                ScanDetailSheetView(cameraViewModel: viewModel)
+                    .presentationDetents([.large])
+                    .presentationDragIndicator(.visible)
             }
             .onChange(of: classifier.object) { _, newValue in
                 if newValue != nil {
@@ -155,7 +152,7 @@ struct CameraView: View {
                     Image(systemName: "chevron.right.circle.fill")
                         .font(.caption)
                 }
-                Text("Guides, news & videos")
+                Text("Details, guides & news")
                     .font(.caption2)
                     .opacity(0.9)
             }
@@ -170,19 +167,20 @@ struct CameraView: View {
     }
 
     private func openRecycleContent(for object: String) {
-        viewModel.fetchScanContent(object: object)
-
+        var matched: Material?
         if let materialKey = RecycleContentSearch.homeMaterialName(for: object),
            !SpecialDisposalTips.isLikelyElectronics(object) {
             homeViewModel.filterMaterials(category: materialKey)
+            matched = homeViewModel.filteredMaterial
         } else {
             homeViewModel.filteredMaterial = nil
         }
+        viewModel.fetchScanContent(object: object, matchedMaterial: matched)
     }
 
     private var scanAccuracyReminder: some View {
         Label {
-            Text("Labels can be wrong. Check material and disposal with your local recycling rules.")
+            Text(ScanGuidanceCopy.householdReminder)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
