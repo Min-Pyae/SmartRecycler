@@ -8,6 +8,7 @@
 import Foundation
 
 
+@MainActor
 class HomeViewModel: ObservableObject {
     
     @Published var filteredMaterial: Material?

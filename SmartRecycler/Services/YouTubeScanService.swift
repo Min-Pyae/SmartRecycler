@@ -29,7 +29,10 @@ enum YouTubeScanService {
     }
 
     private static func searchCandidateIDs(query: String, completion: @escaping ([String]) -> Void) {
-        var urlComps = URLComponents(string: "https://www.googleapis.com/youtube/v3/search")!
+        guard var urlComps = URLComponents(string: "https://www.googleapis.com/youtube/v3/search") else {
+            DispatchQueue.main.async { completion([]) }
+            return
+        }
         urlComps.queryItems = [
             URLQueryItem(name: "part", value: "snippet"),
             URLQueryItem(name: "type", value: "video"),
@@ -45,7 +48,7 @@ enum YouTubeScanService {
         ]
 
         guard let url = urlComps.url else {
-            completion([])
+            DispatchQueue.main.async { completion([]) }
             return
         }
 
@@ -53,16 +56,19 @@ enum YouTubeScanService {
             guard let data,
                   let response = try? JSONDecoder().decode(YouTubeResponse.self, from: data),
                   let items = response.items else {
-                completion([])
+                DispatchQueue.main.async { completion([]) }
                 return
             }
             let ids = items.compactMap(\.id.videoId).filter { !$0.isEmpty }
-            completion(ids)
+            DispatchQueue.main.async { completion(ids) }
         }.resume()
     }
 
     private static func fetchRankedVideos(ids: [String], objectLabel: String, completion: @escaping ([Video]) -> Void) {
-        var urlComps = URLComponents(string: "https://www.googleapis.com/youtube/v3/videos")!
+        guard var urlComps = URLComponents(string: "https://www.googleapis.com/youtube/v3/videos") else {
+            DispatchQueue.main.async { completion([]) }
+            return
+        }
         urlComps.queryItems = [
             URLQueryItem(name: "part", value: "snippet,statistics,contentDetails"),
             URLQueryItem(name: "id", value: ids.joined(separator: ",")),
@@ -70,7 +76,7 @@ enum YouTubeScanService {
         ]
 
         guard let url = urlComps.url else {
-            completion([])
+            DispatchQueue.main.async { completion([]) }
             return
         }
 
@@ -78,7 +84,7 @@ enum YouTubeScanService {
             guard let data,
                   let response = try? JSONDecoder().decode(VideoDetailsResponse.self, from: data),
                   let items = response.items else {
-                completion([])
+                DispatchQueue.main.async { completion([]) }
                 return
             }
 
@@ -86,7 +92,8 @@ enum YouTubeScanService {
             if ranked.count < 2 {
                 ranked = rankedVideos(from: items, objectLabel: objectLabel, strict: false)
             }
-            completion(Array(ranked.prefix(resultLimit)))
+            let videos = Array(ranked.prefix(resultLimit)).uniquedByID()
+            DispatchQueue.main.async { completion(videos) }
         }.resume()
     }
 

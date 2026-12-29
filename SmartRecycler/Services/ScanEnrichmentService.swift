@@ -56,8 +56,8 @@ enum ScanEnrichmentService {
 
         group.notify(queue: .main) {
             base.objectDescription = summary
-            base.articles = articles
-            base.videos = videos
+            base.articles = articles.uniquedByURL()
+            base.videos = videos.uniquedByID()
 
             if base.homeMaterial == nil, !wikidataMaterials.isEmpty {
                 base.materialSection = ScanKnowledgeBase.materialSection(

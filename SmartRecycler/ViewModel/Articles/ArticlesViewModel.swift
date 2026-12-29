@@ -20,9 +20,9 @@ class ArticlesViewModel: ObservableObject {
 
     func fetchArticles() {
         isLoading = true
-        GuardianAPIService.fetchEnvironmentFeed(pageSize: 100) { results in
+        GuardianAPIService.fetchEnvironmentFeed(pageSize: 50) { results in
             Task { @MainActor in
-                self.articles = results
+                self.articles = results.uniquedByURL()
                 self.isLoading = false
                 self.hasCompletedInitialFetch = true
             }

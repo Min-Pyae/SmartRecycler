@@ -7,6 +7,7 @@
 
 import Foundation
 
+@MainActor
 class CameraViewModel: ObservableObject {
 
     @Published var scanContent: ScanObjectContent?
@@ -14,15 +15,23 @@ class CameraViewModel: ObservableObject {
     @Published var showDetailSheet = false
     @Published var isLoadingScanContent = false
 
+    private var fetchGeneration = 0
+
     func fetchScanContent(object: String, matchedMaterial: Material?) {
+        fetchGeneration += 1
+        let generation = fetchGeneration
+
         scannedItemName = object
         scanContent = nil
         showDetailSheet = true
         isLoadingScanContent = true
 
         ScanEnrichmentService.fetch(object: object, matchedMaterial: matchedMaterial) { content in
-            self.scanContent = content
-            self.isLoadingScanContent = false
+            Task { @MainActor in
+                guard generation == self.fetchGeneration else { return }
+                self.scanContent = content
+                self.isLoadingScanContent = false
+            }
         }
     }
 }

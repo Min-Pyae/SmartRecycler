@@ -49,8 +49,10 @@ final class MaterialQuizViewModel: ObservableObject {
     }
 
     func startRound(level: Int) {
+        let nextQuestions = MaterialQuizBank.questions(forLevel: level)
+        guard !nextQuestions.isEmpty else { return }
         activeQuizLevel = level
-        questions = MaterialQuizBank.questions(forLevel: level)
+        questions = nextQuestions
         currentIndex = 0
         sessionPoints = 0
         correctQuestionIDs = []

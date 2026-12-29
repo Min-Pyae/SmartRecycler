@@ -11,12 +11,18 @@ import WebKit
 struct VideoPlayerView: View {
     let videoID: String
 
+    private var sanitizedVideoID: String {
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "_-"))
+        return String(videoID.unicodeScalars.filter { allowed.contains($0) })
+    }
+
     private var watchURL: URL? {
-        URL(string: "https://www.youtube.com/watch?v=\(videoID)")
+        guard !sanitizedVideoID.isEmpty else { return nil }
+        return URL(string: "https://www.youtube.com/watch?v=\(sanitizedVideoID)")
     }
 
     var body: some View {
-        VideoPlayerWebView(videoID: videoID)
+        VideoPlayerWebView(videoID: sanitizedVideoID)
             .navigationTitle("Related video")
             .navigationBarTitleDisplayMode(.inline)
             .background(Color.black)
@@ -62,8 +68,13 @@ struct VideoPlayerWebView: UIViewRepresentable {
         return webView
     }
 
+    static func dismantleUIView(_ uiView: WKWebView, coordinator: Coordinator) {
+        uiView.stopLoading()
+        uiView.navigationDelegate = nil
+    }
+
     func updateUIView(_ uiView: WKWebView, context: Context) {
-        guard context.coordinator.loadedVideoID != videoID else { return }
+        guard !videoID.isEmpty, context.coordinator.loadedVideoID != videoID else { return }
         context.coordinator.loadedVideoID = videoID
 
         let referrer = Self.embedReferrer

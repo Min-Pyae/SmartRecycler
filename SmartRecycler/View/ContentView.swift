@@ -9,6 +9,8 @@ import SwiftUI
 
 struct ContentView: View {
 
+    @StateObject private var classifier = ImageClassifier()
+
     var body: some View {
         TabView {
             HomeView()
@@ -21,7 +23,7 @@ struct ContentView: View {
                     Label("Articles", systemImage: "newspaper.fill")
                 }
 
-            CameraView(classifier: ImageClassifier())
+            CameraView(classifier: classifier)
                 .tabItem {
                     Label("Scan", systemImage: "viewfinder")
                 }

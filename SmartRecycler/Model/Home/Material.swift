@@ -10,8 +10,8 @@ import Foundation
 
 // A DATA MODEL FOR THE MATERIAL LIST ITEM
 struct Material: Identifiable, Hashable {
-    
-    let id: UUID = UUID()
+
+    var id: String { name }
     let name: String
     let imageName: String
     var foundIn: [String]

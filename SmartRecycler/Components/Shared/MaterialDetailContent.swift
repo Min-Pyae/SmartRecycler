@@ -58,14 +58,14 @@ struct MaterialDetailSections: View {
         VStack(alignment: .leading, spacing: 20) {
             if showFoundIn {
                 detailCard(title: "Common sources", icon: "house.fill") {
-                    ForEach(material.foundIn, id: \.self) { item in
+                    ForEach(Array(material.foundIn.enumerated()), id: \.offset) { _, item in
                         ChecklistRow(text: item)
                     }
                 }
             }
 
             detailCard(title: "Disposal", icon: "trash.fill") {
-                ForEach(material.disposal, id: \.self) { item in
+                ForEach(Array(material.disposal.enumerated()), id: \.offset) { _, item in
                     Text(item)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -75,7 +75,7 @@ struct MaterialDetailSections: View {
 
             if showRecyclingTips {
                 detailCard(title: "Recycling tips", icon: "leaf.fill") {
-                    ForEach(material.tips, id: \.self) { item in
+                    ForEach(Array(material.tips.enumerated()), id: \.offset) { _, item in
                         Text(item)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)

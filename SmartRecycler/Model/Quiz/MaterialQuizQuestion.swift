@@ -17,5 +17,8 @@ struct MaterialQuizQuestion: Identifiable, Hashable {
     let explanation: String
     let points: Int
 
-    var correctAnswer: String { options[correctIndex] }
+    var correctAnswer: String {
+        guard options.indices.contains(correctIndex) else { return "" }
+        return options[correctIndex]
+    }
 }

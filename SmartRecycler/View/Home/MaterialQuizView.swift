@@ -297,9 +297,12 @@ struct MaterialQuizView: View {
                     .multilineTextAlignment(.leading)
                     .foregroundStyle(.primary)
                 Spacer()
-                if showState {
-                    Image(systemName: isCorrect ? "checkmark.circle.fill" : (isSelected ? "xmark.circle.fill" : ""))
-                        .foregroundStyle(isCorrect ? AppTheme.primary : .red)
+                if showState, isCorrect {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(AppTheme.primary)
+                } else if showState, isSelected {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.red)
                 }
             }
             .padding()

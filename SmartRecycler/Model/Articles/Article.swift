@@ -8,8 +8,8 @@
 import Foundation
 
 struct Article: Identifiable, Decodable, Hashable {
-    
-    let id: UUID = UUID()
+
+    var id: String { webUrl }
     let webTitle: String
     let webUrl: String
     let webPublicationDate: String
@@ -83,4 +83,11 @@ struct Response: Decodable {
 
 struct Articles: Decodable {
     let results: [Article]
+}
+
+extension Array where Element == Article {
+    func uniquedByURL() -> [Article] {
+        var seen = Set<String>()
+        return filter { seen.insert($0.webUrl).inserted }
+    }
 }

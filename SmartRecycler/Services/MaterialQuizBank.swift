@@ -74,14 +74,18 @@ enum MaterialQuizBank {
     }
 
     private static func orderedOptions(correct: String, wrong: [String], correctSlot: Int) -> [String] {
-        precondition(wrong.count == 3)
+        var distractors = Array(wrong.prefix(3))
+        while distractors.count < 3 {
+            distractors.append("None of these")
+        }
+        let slot = min(max(correctSlot, 0), 3)
         var options = ["", "", "", ""]
         var wrongIndex = 0
         for index in 0..<4 {
-            if index == correctSlot {
+            if index == slot {
                 options[index] = correct
             } else {
-                options[index] = wrong[wrongIndex]
+                options[index] = distractors[wrongIndex]
                 wrongIndex += 1
             }
         }

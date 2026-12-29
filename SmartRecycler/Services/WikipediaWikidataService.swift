@@ -38,7 +38,10 @@ enum WikipediaWikidataService {
     }
 
     private static func resolvePageTitle(searchTerm: String, completion: @escaping (String?) -> Void) {
-        var components = URLComponents(string: "https://en.wikipedia.org/w/api.php")!
+        guard var components = URLComponents(string: "https://en.wikipedia.org/w/api.php") else {
+            completion(nil)
+            return
+        }
         components.queryItems = [
             URLQueryItem(name: "action", value: "opensearch"),
             URLQueryItem(name: "search", value: searchTerm),
@@ -130,7 +133,10 @@ enum WikipediaWikidataService {
     }
 
     private static func resolveEntityLabels(ids: [String], completion: @escaping ([String]) -> Void) {
-        var components = URLComponents(string: "https://www.wikidata.org/w/api.php")!
+        guard var components = URLComponents(string: "https://www.wikidata.org/w/api.php") else {
+            completion([])
+            return
+        }
         components.queryItems = [
             URLQueryItem(name: "action", value: "wbgetentities"),
             URLQueryItem(name: "ids", value: ids.joined(separator: "|")),

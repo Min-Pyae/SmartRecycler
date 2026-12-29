@@ -25,6 +25,9 @@ struct SmartRecyclerApp: App {
 
     init() {
         _ = LaunchClock.shared
+        Task.detached(priority: .utility) {
+            Classifier.warmup()
+        }
     }
 
     var body: some Scene {

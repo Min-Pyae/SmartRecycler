@@ -14,10 +14,17 @@ import UIKit
 struct Classifier {
 
     private static let mobileNetModel: VNCoreMLModel? = {
-        guard let model = try? MobileNetV2(configuration: MLModelConfiguration()).model,
+        let configuration = MLModelConfiguration()
+        configuration.computeUnits = .cpuAndGPU
+        guard let model = try? MobileNetV2(configuration: configuration).model,
               let visionModel = try? VNCoreMLModel(for: model) else { return nil }
         return visionModel
     }()
+
+    /// Load the Core ML model off the main thread so first scan cannot stall launch.
+    static func warmup() {
+        _ = mobileNetModel
+    }
 
     private static let minimumLabelConfidence: Float = 0.12
 
@@ -51,6 +58,25 @@ struct Classifier {
 
         guard let results = request.results as? [VNClassificationObservation] else { return nil }
         return Array(results.prefix(topK))
+    }
+}
+
+extension UIImage {
+    /// Shrinks huge camera/library photos so Vision and UIImage decoding stay within memory limits.
+    func downsampledForClassification(maxDimension: CGFloat = 1024) -> UIImage {
+        let pixelWidth = size.width * scale
+        let pixelHeight = size.height * scale
+        let longest = max(pixelWidth, pixelHeight)
+        guard longest > maxDimension, longest > 0 else { return self }
+
+        let ratio = maxDimension / longest
+        let newSize = CGSize(width: size.width * ratio, height: size.height * ratio)
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: newSize, format: format)
+        return renderer.image { _ in
+            draw(in: CGRect(origin: .zero, size: newSize))
+        }
     }
 }
 

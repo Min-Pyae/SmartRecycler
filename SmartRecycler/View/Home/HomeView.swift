@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HomeView: View {
 
-    @ObservedObject var viewModel = HomeViewModel()
+    @StateObject private var viewModel = HomeViewModel()
     @ObservedObject private var quizProgress = MaterialQuizProgressStore.shared
 
     private let columns = [

@@ -118,15 +118,6 @@ class SettingsViewModel: ObservableObject {
 
     func applySavedAppearance() {
         legacySyncDarkModeFlag()
-        guard let windowScene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else { return }
-        let style: UIUserInterfaceStyle = {
-            switch appearance {
-            case .system: return .unspecified
-            case .light: return .light
-            case .dark: return .dark
-            }
-        }()
-        windowScene.windows.forEach { $0.overrideUserInterfaceStyle = style }
     }
 
     func triggerSuccessHaptic() {

@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ArticlesView: View {
 
-    @ObservedObject var viewModel = ArticlesViewModel()
+    @StateObject private var viewModel = ArticlesViewModel()
     @State private var showCopiedToast = false
 
     var body: some View {

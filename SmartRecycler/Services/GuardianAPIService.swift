@@ -60,7 +60,10 @@ enum GuardianAPIService {
       return
     }
 
-    var components = URLComponents(string: "https://content.guardianapis.com/search")!
+    guard var components = URLComponents(string: "https://content.guardianapis.com/search") else {
+      DispatchQueue.main.async { completion([]) }
+      return
+    }
     var items: [URLQueryItem] = [
       URLQueryItem(name: "q", value: query),
       URLQueryItem(name: "show-fields", value: "thumbnail,trailText"),
@@ -82,7 +85,7 @@ enum GuardianAPIService {
       let articles: [Article]
       if let data,
          let response = try? JSONDecoder().decode(Response.self, from: data) {
-        articles = response.response.results
+        articles = response.response.results.uniquedByURL()
       } else {
         articles = []
       }
@@ -93,17 +96,20 @@ enum GuardianAPIService {
   }
 
   /// Tag feed used by the Articles tab.
-  static func fetchEnvironmentFeed(pageSize: Int = 100, completion: @escaping ([Article]) -> Void) {
+  static func fetchEnvironmentFeed(pageSize: Int = 50, completion: @escaping ([Article]) -> Void) {
     guard !Secrets.guardianAPIKey.isEmpty else {
       DispatchQueue.main.async { completion([]) }
       return
     }
 
-    var components = URLComponents(string: "https://content.guardianapis.com/search")!
+    guard var components = URLComponents(string: "https://content.guardianapis.com/search") else {
+      DispatchQueue.main.async { completion([]) }
+      return
+    }
     components.queryItems = [
       URLQueryItem(name: "tag", value: "environment/recycling"),
       URLQueryItem(name: "show-fields", value: "thumbnail"),
-      URLQueryItem(name: "page-size", value: "\(pageSize)"),
+      URLQueryItem(name: "page-size", value: "\(min(max(pageSize, 1), 50))"),
       URLQueryItem(name: "api-key", value: Secrets.guardianAPIKey),
     ]
 
@@ -116,7 +122,7 @@ enum GuardianAPIService {
       let articles: [Article]
       if let data,
          let response = try? JSONDecoder().decode(Response.self, from: data) {
-        articles = response.response.results
+        articles = response.response.results.uniquedByURL()
       } else {
         articles = []
       }

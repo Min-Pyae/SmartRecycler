@@ -39,25 +39,41 @@ struct AppWebView: UIViewRepresentable {
     @Binding var isLoading: Bool
 
     private static let mobileSafariUserAgent =
-        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/Safari/604.1"
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(isLoading: $isLoading)
+        Coordinator()
     }
 
     func makeUIView(context: Context) -> WKWebView {
         let webView = WKWebView()
         webView.customUserAgent = Self.mobileSafariUserAgent
         webView.navigationDelegate = context.coordinator
+        context.coordinator.onLoadingChange = { loading in
+            DispatchQueue.main.async {
+                isLoading = loading
+            }
+        }
         context.coordinator.lastRequestedURL = url
         load(url, in: webView)
         return webView
     }
 
     func updateUIView(_ uiView: WKWebView, context: Context) {
+        context.coordinator.onLoadingChange = { loading in
+            DispatchQueue.main.async {
+                isLoading = loading
+            }
+        }
         guard context.coordinator.lastRequestedURL != url else { return }
         context.coordinator.lastRequestedURL = url
         load(url, in: uiView)
+    }
+
+    static func dismantleUIView(_ uiView: WKWebView, coordinator: Coordinator) {
+        uiView.stopLoading()
+        uiView.navigationDelegate = nil
+        coordinator.onLoadingChange = nil
     }
 
     private func load(_ url: URL, in webView: WKWebView) {
@@ -67,27 +83,23 @@ struct AppWebView: UIViewRepresentable {
     }
 
     final class Coordinator: NSObject, WKNavigationDelegate {
-        @Binding var isLoading: Bool
         var lastRequestedURL: URL?
-
-        init(isLoading: Binding<Bool>) {
-            _isLoading = isLoading
-        }
+        var onLoadingChange: ((Bool) -> Void)?
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
-            isLoading = true
+            onLoadingChange?(true)
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            isLoading = false
+            onLoadingChange?(false)
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-            isLoading = false
+            onLoadingChange?(false)
         }
 
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-            isLoading = false
+            onLoadingChange?(false)
         }
     }
 }

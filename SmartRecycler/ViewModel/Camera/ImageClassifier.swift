@@ -8,26 +8,33 @@
 import SwiftUI
 import UIKit
 
+@MainActor
 class ImageClassifier: ObservableObject {
 
     @Published private(set) var object: String?
 
-    private var classifier = Classifier()
+    private var detectGeneration = 0
 
     func detect(uiImage: UIImage) {
-        guard let ciImage = UIImageOrientationHelper.ciImage(from: uiImage) else { return }
+        detectGeneration += 1
+        let generation = detectGeneration
+        let image = uiImage.downsampledForClassification()
 
-        var next = classifier
-        next.classify(ciImage: ciImage)
-        classifier = next
+        Task {
+            let label = await Task.detached(priority: .userInitiated) {
+                guard let ciImage = UIImageOrientationHelper.ciImage(from: image) else { return nil as String? }
+                var classifier = Classifier()
+                classifier.classify(ciImage: ciImage)
+                return classifier.object
+            }.value
 
-        DispatchQueue.main.async {
-            self.object = next.object
+            guard generation == detectGeneration else { return }
+            object = label
         }
     }
 
     func reset() {
+        detectGeneration += 1
         object = nil
-        classifier = Classifier()
     }
 }

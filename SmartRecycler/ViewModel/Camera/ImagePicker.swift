@@ -7,56 +7,50 @@
 
 import SwiftUI
 import UIKit
+import UniformTypeIdentifiers
 
+struct CameraImagePicker: UIViewControllerRepresentable {
 
-struct ImagePicker: UIViewControllerRepresentable {
-    
-    @Binding var uiImage: UIImage?        
+    @Binding var uiImage: UIImage?
     @Binding var isPresenting: Bool
-    @Binding var sourceType: UIImagePickerController.SourceType
-    
-    
+
     func makeUIViewController(context: Context) -> UIImagePickerController {
         let imagePicker = UIImagePickerController()
-        imagePicker.sourceType = sourceType
+        if UIImagePickerController.isSourceTypeAvailable(.camera) {
+            imagePicker.sourceType = .camera
+            imagePicker.cameraCaptureMode = .photo
+            imagePicker.mediaTypes = [UTType.image.identifier]
+            imagePicker.modalPresentationStyle = .fullScreen
+        }
         imagePicker.delegate = context.coordinator
         return imagePicker
     }
-    
-    
+
     func updateUIViewController(_ uiViewController: UIImagePickerController, context: Context) {
     }
-    
-    
-    typealias UIViewControllerType = UIImagePickerController
-        
-    
+
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
     }
-    
-    
-    class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        
-        let parent: ImagePicker
-             
-        
-        func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
-            parent.uiImage = info[.originalImage] as? UIImage
+
+    final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+        let parent: CameraImagePicker
+
+        init(_ imagePicker: CameraImagePicker) {
+            self.parent = imagePicker
+        }
+
+        func imagePickerController(
+            _ picker: UIImagePickerController,
+            didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]
+        ) {
+            let image = (info[.originalImage] as? UIImage)?.downsampledForClassification()
+            parent.uiImage = image
             parent.isPresenting = false
         }
-        
-        
+
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
             parent.isPresenting = false
         }
-        
-        
-        init(_ imagePicker: ImagePicker) {
-            self.parent = imagePicker
-        }
-        
     }
-    
-    
 }

@@ -5,17 +5,19 @@
 //  Created by Chris Min on 26/02/2024.
 //
 
+import PhotosUI
 import SwiftUI
 
 struct CameraView: View {
 
-    @State var showImagePicker = false
+    @State private var showCameraPicker = false
+    @State private var showCameraUnavailableAlert = false
+    @State private var selectedPhoto: PhotosPickerItem?
     @State var uiImage: UIImage?
-    @State var sourceType: UIImagePickerController.SourceType = .photoLibrary
     @ObservedObject var classifier: ImageClassifier
 
-    @ObservedObject var viewModel = CameraViewModel()
-    @ObservedObject var homeViewModel = HomeViewModel()
+    @StateObject private var viewModel = CameraViewModel()
+    @StateObject private var homeViewModel = HomeViewModel()
     @EnvironmentObject private var settingsViewModel: SettingsViewModel
 
     @State private var showHelpSheet = false
@@ -56,13 +58,24 @@ struct CameraView: View {
                     .presentationDetents([.large])
                     .presentationDragIndicator(.visible)
             }
-            .sheet(isPresented: $showImagePicker) {
-                ImagePicker(uiImage: $uiImage, isPresenting: $showImagePicker, sourceType: $sourceType)
-                    .onDisappear {
-                        if let uiImage = uiImage {
-                            classifier.detect(uiImage: uiImage)
-                        }
-                    }
+            .fullScreenCover(isPresented: $showCameraPicker) {
+                CameraImagePicker(uiImage: $uiImage, isPresenting: $showCameraPicker)
+                    .ignoresSafeArea()
+            }
+            .onChange(of: uiImage) { _, newImage in
+                if let newImage {
+                    classifier.detect(uiImage: newImage)
+                }
+            }
+            .onChange(of: selectedPhoto) { _, newItem in
+                Task {
+                    await loadSelectedPhoto(newItem)
+                }
+            }
+            .alert("Camera Unavailable", isPresented: $showCameraUnavailableAlert) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("This device does not have a camera. Choose a photo from your library instead.")
             }
             .sheet(isPresented: $viewModel.showDetailSheet) {
                 ScanDetailSheetView(cameraViewModel: viewModel)
@@ -197,34 +210,53 @@ struct CameraView: View {
 
     private var captureControls: some View {
         HStack(spacing: 32) {
-            captureButton(title: "Library", icon: "photo.on.rectangle.angled") {
-                showImagePicker = true
-                sourceType = .photoLibrary
+            PhotosPicker(selection: $selectedPhoto, matching: .images) {
+                captureControlLabel(title: "Library", icon: "photo.on.rectangle.angled", prominent: false)
             }
+            .buttonStyle(.plain)
 
             captureButton(title: "Camera", icon: "camera.fill", prominent: true) {
-                showImagePicker = true
-                sourceType = .camera
+                guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
+                    showCameraUnavailableAlert = true
+                    return
+                }
+                showCameraPicker = true
             }
         }
         .frame(maxWidth: .infinity, alignment: .center)
     }
 
+    @MainActor
+    private func loadSelectedPhoto(_ item: PhotosPickerItem?) async {
+        guard let item else { return }
+        do {
+            guard let data = try await item.loadTransferable(type: Data.self),
+                  let image = UIImage(data: data) else { return }
+            uiImage = image.downsampledForClassification()
+        } catch {
+            return
+        }
+    }
+
     private func captureButton(title: String, icon: String, prominent: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(spacing: 8) {
-                Image(systemName: icon)
-                    .font(.title2)
-                    .frame(width: prominent ? 64 : 52, height: prominent ? 52 : 52)
-                    .background(prominent ? AppTheme.primary : AppTheme.accent)
-                    .foregroundStyle(prominent ? Color.white : AppTheme.primaryDark)
-                    .clipShape(Circle())
-                Text(title)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+            captureControlLabel(title: title, icon: icon, prominent: prominent)
         }
         .buttonStyle(.plain)
+    }
+
+    private func captureControlLabel(title: String, icon: String, prominent: Bool) -> some View {
+        VStack(spacing: 8) {
+            Image(systemName: icon)
+                .font(.title2)
+                .frame(width: prominent ? 64 : 52, height: prominent ? 52 : 52)
+                .background(prominent ? AppTheme.primary : AppTheme.accent)
+                .foregroundStyle(prominent ? Color.white : AppTheme.primaryDark)
+                .clipShape(Circle())
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
     }
 }
 

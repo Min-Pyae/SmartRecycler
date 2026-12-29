@@ -148,7 +148,7 @@ struct ScanDetailSheetView: View {
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            ForEach(section.bullets, id: \.self) { bullet in
+            ForEach(Array(section.bullets.enumerated()), id: \.offset) { _, bullet in
                 ChecklistRow(text: bullet)
             }
         }
@@ -166,7 +166,7 @@ struct ScanDetailSheetView: View {
                 Text(guide.summary)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                ForEach(guide.tips, id: \.self) { tip in
+                ForEach(Array(guide.tips.enumerated()), id: \.offset) { _, tip in
                     Label(tip, systemImage: "checkmark.circle.fill")
                         .font(.subheadline)
                         .tint(AppTheme.primary)
@@ -183,7 +183,7 @@ struct ScanDetailSheetView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
-                ForEach(recycling.bullets, id: \.self) { bullet in
+                ForEach(Array(recycling.bullets.enumerated()), id: \.offset) { _, bullet in
                     ChecklistRow(text: bullet)
                 }
                 if let url = recycling.externalLink, let title = recycling.externalLinkTitle {
@@ -210,7 +210,7 @@ struct ScanDetailSheetView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-            ForEach(bullets, id: \.self) { bullet in
+            ForEach(Array(bullets.enumerated()), id: \.offset) { _, bullet in
                 ChecklistRow(text: bullet)
             }
             if let externalLink, let externalLinkTitle {
@@ -224,7 +224,7 @@ struct ScanDetailSheetView: View {
     private func bulletSectionCard(title: String, systemImage: String, bullets: [String]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title, systemImage: systemImage)
-            ForEach(bullets, id: \.self) { bullet in
+            ForEach(Array(bullets.enumerated()), id: \.offset) { _, bullet in
                 ChecklistRow(text: bullet)
             }
         }
@@ -235,7 +235,7 @@ struct ScanDetailSheetView: View {
     private func guardianSection(_ articles: [Article]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader("Related news", systemImage: "newspaper.fill")
-            ForEach(articles) { article in
+            ForEach(articles.uniquedByURL()) { article in
                 NavigationLink(value: article) {
                     articleRow(article)
                 }
@@ -247,7 +247,7 @@ struct ScanDetailSheetView: View {
     private func tutorialsSection(_ videos: [Video]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader("Related videos", systemImage: "play.rectangle.fill")
-            ForEach(videos) { video in
+            ForEach(videos.uniquedByID()) { video in
                 NavigationLink {
                     VideoPlayerView(videoID: video.id)
                 } label: {
